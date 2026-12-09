@@ -62,7 +62,7 @@ details{background:var(--surface);border:1px solid var(--line);border-radius:17p
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Physics Quest">
-<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
 </head><body>
 <header><div class="logo">⚛ PHYSICS QUEST<small>OUR CSIR NET REVISION</small></div><div class="topchips"><span class="chip">💎 <b id="xp">0</b></span><span class="chip">🔥 <b id="streak">0</b></span><button class="chip soundbtn" id="soundToggle" aria-label="Toggle sounds">🔊</button></div></header>
 <main>
@@ -88,7 +88,52 @@ let custom=[];try{custom=JSON.parse(localStorage.getItem("pq_custom_v2")||"[]")}
 let xp=+(localStorage.getItem("pq_xp_v2")||0),streak=+(localStorage.getItem("pq_streak_v2")||0),best=+(localStorage.getItem("pq_best_v2")||0),mastered=+(localStorage.getItem("pq_mastered_v2")||0),lastDay=localStorage.getItem("pq_day_v2")||"",daily=+(localStorage.getItem("pq_daily_v2")||0),misses=JSON.parse(localStorage.getItem("pq_misses_v2")||"[]");
 let deck=[],idx=0,hit=0,roundXP=0,answered=false,selected="All",isReview=false;
 const $=x=>document.getElementById(x);
-function allCards(){return [...base,...custom]}
+const catalogKey = "pq_online_catalog_v1";
+let catalog = base;
+try {
+ const cached = JSON.parse(localStorage.getItem(catalogKey));
+ if (validCatalog(cached)) catalog = cached;
+} catch {}
+
+function validCatalog(cards) {
+ return Array.isArray(cards) && cards.length > 0 && cards.every(card =>
+  Array.isArray(card) && card.length === 4 &&
+  card.every(value => typeof value === "string" && value.trim())
+ );
+}
+function questionKey(card) {
+ return card[1].normalize("NFKC").trim().replace(/\s+/g, " ").toLowerCase();
+}
+function uniqueCards(cards) {
+ const unique = new Map();
+ for (const card of cards) {
+  const key = questionKey(card);
+  if (!unique.has(key)) unique.set(key, card);
+ }
+ return [...unique.values()];
+}
+function allCards() {
+ const cards = new Map(uniqueCards(catalog).map(card => [questionKey(card), card]));
+ for (const card of uniqueCards(custom)) cards.set(questionKey(card), card);
+ return [...cards.values()];
+}
+async function syncCatalog() {
+ let online;
+ try {
+  const response = await fetch("./cards.json", {cache: "no-store"});
+  if (!response.ok) return;
+  online = await response.json();
+ } catch {
+  return;
+ }
+ if (!validCatalog(online)) return;
+ catalog = uniqueCards(online);
+ try {
+  localStorage.setItem(catalogKey, JSON.stringify(catalog));
+ } catch {}
+ if (!subjects().includes(selected)) selected = "All";
+ syncSubjects();
+}
 function subjects(){return [...new Set(allCards().map(c=>c[0]))]}
 function syncSubjects(){let names=subjects();$("tiles").innerHTML=names.map((s,i)=>`<button class="tile ${selected===s?"active":""}" data-s="${esc(s)}">${emojis[i%emojis.length]} ${esc(s)}</button>`).join("");document.querySelectorAll(".tile").forEach(b=>b.onclick=()=>{selected=b.dataset.s;syncSubjects();start();showPage("practicePage")});$("path").innerHTML=Array.from({length:Math.max(5,Math.min(12,allCards().length))},(_,i)=>`<button class="pathnode ${i===0?"active":i<daily?"done":""}" aria-label="Revision round ${i+1}" onclick="start();showPage('practicePage')">${i<daily?"★":i===0?"✦":"🔒"}<span class="tiny">${i===0?"Start a quest":i<daily?"Completed":"Next little step"}</span></button>`).join("");}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -98,9 +143,9 @@ function shuffle(a){
  return out
 }
 function stats(){ $("xp").textContent=xp;$("streak").textContent=streak;$("best").textContent=best;$("mastered").textContent=mastered;$("goaltext").textContent=Math.min(daily,5)+" / 5 cards";$("goalbar").style.width=Math.min(daily/5*100,100)+"%";$("hello").textContent=daily>=5?"Daily quest complete! Take a peaceful break.":"A little physics, a little peace. Ready for today's tiny quest?";$("buddy").textContent=daily>=5?"🦉✨":"🦉";$("streakBig").textContent=streak;$("streakbar").style.width=Math.min(daily/5*100,100)+"%";$("streaknote").textContent="Today's progress: "+Math.min(daily,5)+" of 5 cards.";$("xpBig").textContent=xp}
-function showPage(id){document.querySelectorAll(".subpage").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.page===id))}
+function showPage(id){if(id==="practicePage"&&!deck.length)start();document.querySelectorAll(".subpage").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.page===id))}
 document.querySelectorAll(".navbtn").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
-function start(review=false){isReview=review;let list=review?misses:allCards().filter(c=>selected==="All"||c[0]===selected);if(!list.length){toast("This world is waiting for its first lesson card.");return}deck=shuffle([...list]).slice(0,5);idx=0;hit=0;roundXP=0;$("quiz").style.display="block";$("done").style.display="none";render()}
+function start(review=false){isReview=review;let list=review?uniqueCards(misses):allCards().filter(c=>selected==="All"||c[0]===selected);if(!list.length){toast("This world is waiting for its first lesson card.");return}deck=shuffle([...list]).slice(0,5);idx=0;hit=0;roundXP=0;$("quiz").style.display="block";$("done").style.display="none";render()}
 
 let mode="mcq",selectedBtn=null,attempted=false,attemptXPGiven=false,correctXPGiven=false,answerData=null;
 let soundOn=true,audioCtx=null;
@@ -172,7 +217,7 @@ function renderMatch(q){
  // Matching uses unique answer labels. Identical answers (e.g. two different
  // identities that both equal 0) would otherwise create an ambiguous board.
  const norm=value=>String(value).replace(/\s+/g," ").trim().toLocaleLowerCase();
- const candidates=allCards().filter(c=>c[1]!==q[1]);
+ const candidates=allCards().filter(c=>questionKey(c)!==questionKey(q));
  const uniqueByAnswer=new Map();
  for(const c of shuffle(candidates)){
   const key=norm(c[2]);
@@ -197,7 +242,7 @@ function matchTap(btn){
  if(good){
   btn.classList.add("paired");matchLeft.classList.add("paired");matchLeft.classList.remove("active");matchLeft=null;matchDone++;sfx("right");celebrate("correct");
   if(matchDone===matchPairs.length){
-   answered=true;hit++;xp+=12;mastered++;misses=misses.filter(m=>m[1]!==deck[idx][1]);
+   answered=true;hit++;xp+=12;mastered++;misses=misses.filter(m=>questionKey(m)!==questionKey(deck[idx]));
    let f=$("feedback");f.className="explain on";f.innerHTML="<strong>🧩 Perfect connections! +12 XP</strong>Three ideas, gently connected. That's active recall.";
    updateDailyAndSave();$("next").disabled=false;$("next").textContent=idx===deck.length-1?"Collect rewards!":"Continue →";
   }
@@ -228,13 +273,13 @@ function choose(){
  if(good){
   answered=true;selectedBtn.classList.remove("selected");selectedBtn.classList.add("correct");
   if(!correctXPGiven){hit++;xp+=12;roundXP+=12;mastered++;correctXPGiven=true}
-  misses=misses.filter(m=>m[1]!==q[1]);
+  misses=misses.filter(m=>questionKey(m)!==questionKey(q));
   sfx("right");celebrate("correct");$("next").disabled=false;$("next").textContent=idx===deck.length-1?"Collect rewards!":"Continue →";
   let f=$("feedback");f.className="explain on";f.innerHTML=`<strong>✨ Lovely! +12 XP</strong>${esc(q[3])}`;
  }else{
   attempted=true;selectedBtn.classList.remove("selected");selectedBtn.classList.add("miss");
   if(!attemptXPGiven){xp+=2;roundXP+=2;attemptXPGiven=true}
-  if(!misses.some(m=>m[1]===q[1]))misses.push(q);
+  if(!misses.some(m=>questionKey(m)===questionKey(q)))misses.push(q);
   sfx("wrong");$("next").disabled=false;$("next").textContent="Try another answer";
   let f=$("feedback");f.className="explain on";f.innerHTML=`<strong>🌱 Almost! You can change your choice.</strong>Take a breath, choose another option, and check again.`;
  }
@@ -244,9 +289,28 @@ function next(){if(!answered){choose();return}idx++;if(idx>=deck.length){sfx("re
 function finish(){celebrate("quest");$("quiz").style.display="none";$("done").style.display="block";let earned=roundXP;$("winemoji").textContent=hit===deck.length?"🏆":"🎊";$("winTitle").textContent=hit===deck.length?"Perfect little quest!":"Quest complete!";$("result").textContent=`${hit} correct out of ${deck.length}. You made progress without a marathon. Keep your brain snack short and sweet.`;$("reward").textContent=`✨ +${earned} XP · ${hit} wins`;$("review").style.display=misses.length?"block":"none";stats()}
 function toast(t){$("toast").textContent=t;$("toast").style.display="block";setTimeout(()=>{$("toast").style.display="none"},2200)}
 $("next").onclick=next;$("skip").onclick=()=>{idx++;if(idx>=deck.length)finish();else render()};$("again").onclick=()=>start();$("review").onclick=()=>start(true);
-$("save").onclick=()=>{let parsed=$("custom").value.split("\n").map(l=>l.split("|").map(x=>x.trim())).filter(p=>p.length>=3&&p[0]&&p[1]&&p[2]).map(p=>[p[0],p[1],p[2],p[3]||"Recall the rule, assumptions, and units."]);custom.push(...parsed);localStorage.setItem("pq_custom_v2",JSON.stringify(custom));$("custom").value="";$("saved").textContent=`Added ${parsed.length} card(s). A new subject tile appears automatically if needed.`;syncSubjects();start()};
+$("save").onclick=()=>{
+ const seen = new Set(allCards().map(questionKey));
+ const parsed = $("custom").value.split("\n")
+  .map(line => line.split("|").map(value => value.trim()))
+  .filter(([subject, question, answer]) => subject && question && answer)
+  .map(([subject, question, answer, explanation]) =>
+   [subject, question, answer, explanation || "Recall the rule, assumptions, and units."]);
+ const added = uniqueCards(parsed).filter(card => !seen.has(questionKey(card)));
+ if (added.length) {
+  custom.push(...added);
+  localStorage.setItem("pq_custom_v2", JSON.stringify(custom));
+  syncSubjects();
+  start();
+ }
+ $("custom").value = "";
+ const skipped = parsed.length - added.length;
+ $("saved").textContent = `Added ${added.length} card(s).` +
+  (skipped ? ` Skipped ${skipped} duplicate question(s).` : "");
+};
 $("export").onclick=()=>{let blob=new Blob([JSON.stringify(custom,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="physics-quest-cards.json";a.click();URL.revokeObjectURL(url)};
-syncSubjects();stats();start();showPage("homePage");
+syncSubjects();stats();showPage("homePage");
+syncCatalog();
 </script>
 <script>
 if ("serviceWorker" in navigator) {
