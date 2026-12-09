@@ -56,7 +56,14 @@ details{background:var(--surface);border:1px solid var(--line);border-radius:17p
 .choice.correct,.matchitem.paired{animation:correctPop .38s cubic-bezier(.2,1.5,.5,1),questGlow .65s ease-out}
 .btn:active,.nav button:active,.soundbtn:active{transform:scale(.96);transition:transform .08s}
 @media(prefers-reduced-motion:reduce){.quest-spark,.quest-flash,.quest-mascot{animation-duration:.01ms!important}}
-</style></head><body>
+</style>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#131f21">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Physics Quest">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+</head><body>
 <header><div class="logo">⚛ PHYSICS QUEST<small>OUR CSIR NET REVISION</small></div><div class="topchips"><span class="chip">💎 <b id="xp">0</b></span><span class="chip">🔥 <b id="streak">0</b></span><button class="chip soundbtn" id="soundToggle" aria-label="Toggle sounds">🔊</button></div></header>
 <main>
 <section class="subpage active" id="homePage">
@@ -240,4 +247,12 @@ $("next").onclick=next;$("skip").onclick=()=>{idx++;if(idx>=deck.length)finish()
 $("save").onclick=()=>{let parsed=$("custom").value.split("\n").map(l=>l.split("|").map(x=>x.trim())).filter(p=>p.length>=3&&p[0]&&p[1]&&p[2]).map(p=>[p[0],p[1],p[2],p[3]||"Recall the rule, assumptions, and units."]);custom.push(...parsed);localStorage.setItem("pq_custom_v2",JSON.stringify(custom));$("custom").value="";$("saved").textContent=`Added ${parsed.length} card(s). A new subject tile appears automatically if needed.`;syncSubjects();start()};
 $("export").onclick=()=>{let blob=new Blob([JSON.stringify(custom,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="physics-quest-cards.json";a.click();URL.revokeObjectURL(url)};
 syncSubjects();stats();start();showPage("homePage");
-</script></body></html>
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(err => console.warn("PWA setup:", err));
+  });
+}
+</script>
+</body></html>
