@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#5b45d6"><title>Physics Quest — Tiny Wins, Big Physics</title>
+<style>
+:root{--bg:#131f21;--surface:#203035;--surface2:#293a40;--line:#394b52;--text:#f2f7f7;--muted:#9bb0b7;--blue:#48bff0;--blue2:#159bd2;--green:#58cc02;--green2:#36a900;--purple:#9367d7;--orange:#ff9600;--pink:#ff75b5}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:"Trebuchet MS",ui-rounded,system-ui,sans-serif}body{padding-bottom:88px}button,select,textarea{font:inherit}button{touch-action:manipulation}
+header{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;max-width:680px;margin:auto}.logo{font-weight:900;letter-spacing:.2px;font-size:17px}.logo small{display:block;font-size:9px;letter-spacing:1.5px;color:var(--muted);margin-top:2px}.topchips{display:flex;gap:8px}.chip{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:7px 10px;font-size:13px;font-weight:900}
+main{max-width:620px;margin:auto;padding:8px 16px 26px}.welcome{display:flex;align-items:center;gap:14px;margin:14px 2px 22px}.buddy{font-size:44px;width:76px;height:76px;display:grid;place-items:center;background:#263a40;border-radius:27px;box-shadow:0 5px 0 #0d1719;animation:float 3s ease-in-out infinite;flex-shrink:0}.speech{background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:12px 15px;font-size:15px;line-height:1.4;position:relative;flex:1}.goal{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:20px}.goalrow{display:flex;justify-content:space-between;font-weight:800;font-size:13px}.goalrow span:last-child{color:var(--blue)}.track{height:12px;background:#34464c;border-radius:20px;margin-top:11px;overflow:hidden}.fill{height:100%;width:0;background:var(--blue);border-radius:20px;transition:width .5s}
+.subjectrow{display:flex;align-items:center;justify-content:space-between;margin:24px 3px 12px}.subjectrow h2{font-size:17px;margin:0}.tiles{display:flex;gap:8px;overflow:auto;padding:4px 0 12px}.tile{flex:0 0 auto;border:2px solid var(--line);background:var(--surface);color:var(--text);border-radius:15px;padding:10px 13px;font-weight:800;font-size:12px;cursor:pointer}.tile.active{border-color:var(--blue);background:#1c3945}
+.pathhead{background:var(--green);color:#fff;border-radius:17px;padding:15px 17px;box-shadow:0 5px 0 var(--green2);margin:10px 0 26px}.pathhead small{font-weight:900;opacity:.85;font-size:11px}.pathhead h2{margin:4px 0 0;font-size:20px}.path{display:flex;flex-direction:column;align-items:center;gap:17px;padding:0 0 10px}.pathnode{width:78px;height:78px;border:0;border-radius:50%;background:#34474e;box-shadow:0 6px 0 #26373c;color:#71868c;font-size:29px;display:grid;place-items:center;position:relative;cursor:pointer}.pathnode.active{background:var(--green);box-shadow:0 6px 0 var(--green2);color:white;animation:pulse 2.4s infinite}.pathnode.done{background:var(--blue);box-shadow:0 6px 0 var(--blue2);color:white}.pathnode:nth-child(odd){transform:translateX(-48px)}.pathnode:nth-child(even){transform:translateX(48px)}.pathnode .tiny{position:absolute;bottom:-20px;font-size:10px;font-weight:900;white-space:nowrap;color:var(--muted)}
+.panel{background:var(--surface);border:2px solid var(--line);border-radius:24px;padding:20px 18px;box-shadow:0 5px 0 #0d1719}.panelhead{display:flex;justify-content:space-between;align-items:center}.label{font-size:10px;font-weight:900;letter-spacing:.7px;color:var(--blue);background:#183b48;padding:7px 10px;border-radius:10px}.counter{font-size:12px;color:var(--muted);font-weight:800}.q{font-size:23px;line-height:1.35;font-weight:900;margin:24px 0 20px}.choices{display:grid;gap:10px}.choice{display:flex;align-items:center;gap:12px;min-height:56px;padding:12px;border:2px solid var(--line);border-radius:16px;background:transparent;color:var(--text);text-align:left;font-size:14px;font-weight:700;cursor:pointer}.letter{width:27px;height:27px;flex:0 0 27px;display:grid;place-items:center;background:var(--surface2);border-radius:9px;color:var(--muted);font-size:12px}.choice.correct{border-color:var(--green);background:#203d2b}.choice.correct .letter{background:var(--green);color:#fff}.choice.miss{border-color:var(--pink);background:#442c3a}
+.choice:disabled{cursor:default}
+.choice{transition:transform .14s ease,border-color .16s ease,background .16s ease;position:relative;overflow:hidden}
+.choice:not(:disabled):active{transform:scale(.975)}
+.choice.selected{border-color:var(--blue);background:#1b3d49;box-shadow:0 0 0 2px #48bff022}
+.choice.correct{border-color:var(--green);background:#203d2b;animation:correctPop .36s cubic-bezier(.2,1.5,.5,1)}
+.choice.correct .letter{background:var(--green);color:white}
+.choice.miss{border-color:var(--pink);background:#442c3a;animation:gentleShake .32s ease}
+
+.quizmode{font-size:11px;color:var(--muted);margin:-10px 0 14px;letter-spacing:.2px}
+.matchboard{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.matchcol{display:grid;gap:9px;align-content:start}
+.matchitem{min-height:74px;padding:10px 9px;border:2px solid var(--line);border-radius:14px;background:#1c2d32;color:var(--text);font-size:12px;font-weight:700;text-align:left;line-height:1.35;cursor:pointer;transition:.15s}
+.matchitem.active{border-color:var(--blue);background:#1b3d49}
+.matchitem.paired{border-color:var(--green);background:#203d2b;color:#dfffe1;pointer-events:none;animation:correctPop .3s}
+.matchitem.bad{border-color:var(--pink);animation:gentleShake .3s}
+
+@keyframes correctPop{0%{transform:scale(.96)}65%{transform:scale(1.025)}100%{transform:scale(1)}}
+@keyframes gentleShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+@keyframes confettiPop{0%{transform:scale(.6) rotate(-8deg);opacity:.4}70%{transform:scale(1.12) rotate(4deg)}100%{transform:scale(1);opacity:1}}
+.soundbtn{border:1px solid var(--line);cursor:pointer;color:var(--text);min-width:42px}
+
+.explain{display:none;background:#183b48;border-radius:15px;padding:13px;margin-top:14px;font-size:13px;line-height:1.55;color:#d8edf4}.explain.on{display:block}.explain strong{display:block;margin-bottom:5px;color:var(--blue)}.buttons{display:flex;gap:10px;margin-top:20px}.btn{flex:1;border:0;border-radius:15px;padding:15px 12px;font-weight:900;cursor:pointer}.btn.main{background:var(--blue);color:#103342;box-shadow:0 5px 0 var(--blue2)}.btn.main:disabled{opacity:.35;box-shadow:none}.btn.light{background:var(--surface2);color:var(--text);border:1px solid var(--line)}
+.complete{display:none;text-align:center;padding:22px 10px}.complete .big{font-size:64px;animation:bounce .65s ease infinite alternate}.complete h2{font-size:27px;margin:10px 0}.complete p{color:var(--muted);line-height:1.5}.reward{display:inline-block;color:var(--blue);background:#183b48;border-radius:15px;padding:11px 17px;font-weight:900;margin:9px}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.mini div{border-radius:17px;padding:14px;background:var(--surface);border:1px solid var(--line)}.mini b{display:block;font-size:20px}.mini span{font-size:11px;color:var(--muted)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:14px;margin-top:18px}summary{font-weight:900;font-size:13px;cursor:pointer}textarea{width:100%;min-height:85px;background:#142326;border:1px solid var(--line);border-radius:12px;padding:11px;color:var(--text);margin:10px 0}.note{font-size:11px;color:var(--muted);line-height:1.5}.toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:#e9f8ff;color:#14333e;padding:12px 18px;border-radius:17px;font-size:13px;font-weight:900;display:none;z-index:20;max-width:90%;text-align:center}
+.bottomnav{position:fixed;bottom:0;left:0;right:0;background:#172629;border-top:2px solid #304148;display:flex;justify-content:center;padding:8px 6px max(8px,env(safe-area-inset-bottom));z-index:10}.navbtn{flex:1;max-width:100px;border:2px solid transparent;background:transparent;color:#849ba2;border-radius:13px;padding:8px 4px;font-size:22px;cursor:pointer}.navbtn.active{border-color:#428eaf;background:#20363e;color:var(--blue)}.navbtn span{display:block;font-size:9px;font-weight:900;margin-top:2px}.subpage{display:none}.subpage.active{display:block}
+@keyframes float{50%{transform:translateY(-4px) rotate(2deg)}}@keyframes pulse{50%{box-shadow:0 6px 0 var(--green2),0 0 0 7px #58cc0220}}@keyframes bounce{to{transform:translateY(-9px) rotate(4deg)}}
+@media(min-width:600px){main{padding-top:20px}.path{gap:22px}.pathnode{width:86px;height:86px}}
+
+/* Physics Quest touch + celebration polish */
+@keyframes questGlow{0%{box-shadow:0 0 0 0 #55c7ff00}35%{box-shadow:0 0 0 7px #55c7ff35}100%{box-shadow:0 0 0 0 #55c7ff00}}
+@keyframes questWiggle{0%,100%{transform:rotate(0) scale(1)}25%{transform:rotate(-5deg) scale(1.04)}60%{transform:rotate(5deg) scale(1.08)}}
+@keyframes questFloat{0%{opacity:0;transform:translateY(8px) scale(.65)}18%{opacity:1;transform:translateY(-4px) scale(1.12)}75%{opacity:1;transform:translateY(-24px) scale(1)}100%{opacity:0;transform:translateY(-45px) scale(.9)}}
+@keyframes questFlash{0%{opacity:0}18%{opacity:.36}100%{opacity:0}}
+@keyframes birdHop{0%{transform:translateY(24px) scale(.45) rotate(-12deg);opacity:0}48%{transform:translateY(-18px) scale(1.2) rotate(8deg);opacity:1}72%{transform:translateY(-4px) scale(1) rotate(-3deg)}100%{transform:translateY(0) scale(1);opacity:1}}
+@keyframes lightRays{0%{opacity:0;transform:scale(.4) rotate(-25deg)}45%{opacity:1;transform:scale(1.1) rotate(8deg)}100%{opacity:0;transform:scale(1.5) rotate(24deg)}}
+.quest-bird{animation:birdHop .65s cubic-bezier(.2,1.5,.5,1) both!important;right:20px;bottom:105px;display:flex;align-items:flex-end;gap:8px}
+.bird-face{display:inline-block;font-size:66px;filter:drop-shadow(0 0 12px #65d9ffb0)}
+.bird-speech{background:#f4fbff;color:#17404d;border:3px solid #48bff0;border-radius:18px 18px 18px 4px;padding:10px 13px;font-size:15px;font-weight:800;max-width:155px;box-shadow:0 0 22px #48bff077;animation:questGlow .8s ease-out 2}
+.quest-flash:after{content:"✦  ✧  ✦  ✧  ✦";position:absolute;top:34%;left:10%;width:80%;text-align:center;font-size:44px;color:#b9f4ff;text-shadow:0 0 18px #50cfff;animation:lightRays .7s ease-out forwards}
+.quest-celebrate{position:fixed;inset:0;pointer-events:none;z-index:90;overflow:hidden}
+.quest-spark{position:absolute;font-size:22px;animation:questFloat 1.05s ease-out forwards;filter:drop-shadow(0 2px 5px #0005)}
+.quest-flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 48%,#8be8ff66,transparent 68%);animation:questFlash .48s ease-out forwards}
+.quest-mascot{position:fixed;right:18px;bottom:100px;z-index:91;font-size:54px;pointer-events:none;animation:questWiggle .65s ease-in-out 2;filter:drop-shadow(0 5px 8px #0005)}
+.choice.correct,.matchitem.paired{animation:correctPop .38s cubic-bezier(.2,1.5,.5,1),questGlow .65s ease-out}
+.btn:active,.nav button:active,.soundbtn:active{transform:scale(.96);transition:transform .08s}
+@media(prefers-reduced-motion:reduce){.quest-spark,.quest-flash,.quest-mascot{animation-duration:.01ms!important}}
+</style></head><body>
+<header><div class="logo">⚛ PHYSICS QUEST<small>OUR CSIR NET REVISION</small></div><div class="topchips"><span class="chip">💎 <b id="xp">0</b></span><span class="chip">🔥 <b id="streak">0</b></span><button class="chip soundbtn" id="soundToggle" aria-label="Toggle sounds">🔊</button></div></header>
+<main>
+<section class="subpage active" id="homePage">
+<div class="welcome"><div class="buddy" id="buddy">🦉</div><div class="speech" id="hello">A little physics, a little peace. Ready for today's tiny quest?</div></div>
+<div class="goal"><div class="goalrow"><span>☀ DAILY BRAIN SNACK</span><span id="goaltext">0 / 5 cards</span></div><div class="track"><div class="fill" id="goalbar"></div></div></div>
+<div class="subjectrow"><h2>Your learning path</h2><span style="font-size:11px;color:var(--muted)">one calm step at a time</span></div>
+<div class="pathhead"><small>OUR STUDY JOURNEY · UNIT 1</small><h2>Physics we've learned together</h2></div><div class="path" id="path"></div>
+<div class="subjectrow"><h2>Choose a subject</h2><span style="font-size:11px;color:var(--muted)">coaching cards only</span></div><div class="tiles" id="tiles"></div>
+</section>
+<section class="subpage" id="practicePage"><div class="subjectrow"><h2>Practice room</h2><span style="font-size:11px;color:var(--muted)">short, focused rounds</span></div>
+<section class="panel" id="quiz"><div class="panelhead"><span class="label" id="topic">TINY QUEST</span><span class="counter" id="count">1 / 5</span></div><div class="q" id="question">Ready for a tiny brain adventure?</div><div class="quizmode" id="modeHint">Choose your answer, then check it.</div><div class="choices" id="answers"></div><div class="explain" id="feedback"></div><div class="buttons"><button class="btn light" id="skip">Pass</button><button class="btn main" id="next" disabled>Check answer</button></div></section>
+<section class="panel complete" id="done"><div class="big" id="winemoji">🎉</div><h2 id="winTitle">Quest complete!</h2><p id="result"></p><div class="reward" id="reward">+ XP</div><div class="buttons"><button class="btn light" id="review">Review misses</button><button class="btn main" id="again">Play again</button></div></section></section>
+<section class="subpage" id="streakPage"><div class="welcome"><div class="buddy">🔥</div><div class="speech">A streak is a gentle reminder to return. No guilt, just one small step.</div></div><section class="panel"><h2>Your consistency</h2><div class="q">🔥 <span id="streakBig">0</span> day streak</div><p class="note" id="streaknote">Today's brain snack: 5 cards.</p><div class="track"><div class="fill" id="streakbar"></div></div></section></section>
+<section class="subpage" id="rewardsPage"><div class="welcome"><div class="buddy">🌟</div><div class="speech">Little wins add up. Rewards come from answering and revisiting our physics cards.</div></div><section class="panel"><h2>Quest rewards</h2><div class="q">💎 <span id="xpBig">0</span> XP</div><p class="note">+12 for a correct answer · +2 for an attempt. Review missed cards to strengthen recall.</p><div class="reward">🧠 <span id="mastered">0</span> correct answers</div><div class="reward">🏅 Best streak: <span id="best">0</span></div></section></section>
+<section class="subpage" id="morePage"><div class="subjectrow"><h2>Physics Quest</h2><span style="font-size:11px;color:var(--muted)">personal study game</span></div><details open><summary>➕ Add a card from a completed lesson</summary><p class="note">Format: subject | question | answer | explanation. Add only concepts covered in our coaching. New subjects appear automatically.</p><textarea id="custom" placeholder="Subject | Question | Answer | Explanation"></textarea><button class="btn main" id="save">Add cards</button> <button class="btn light" id="export">Export cards</button><p class="note" id="saved"></p></details><section class="panel" style="margin-top:14px"><p class="note">No language lessons, social feed, ads, subscriptions, or unrelated content. Progress and custom cards stay in this browser. The scheduled coaching check does not directly update this local file.</p></section></section>
+</main>
+<nav class="bottomnav"><button class="navbtn active" data-page="homePage">🏡<span>PATH</span></button><button class="navbtn" data-page="practicePage">✏️<span>PRACTICE</span></button><button class="navbtn" data-page="streakPage">🔥<span>STREAK</span></button><button class="navbtn" data-page="rewardsPage">🏆<span>REWARDS</span></button><button class="navbtn" data-page="morePage">•••<span>MORE</span></button></nav><div class="toast" id="toast"></div>
+<script>
+const base=[["Electrodynamics", "For a sufficiently smooth vector field, what is ∇·(∇×A)?", "Divergence of curl: ∇·(∇×A)=0", "The divergence of a curl is identically zero; this vector-calculus identity was part of our groundwork."], ["Electrodynamics", "For a sufficiently smooth scalar field, what is ∇×(∇φ)?", "Curl of gradient: ∇×(∇φ)=0", "The curl of a gradient vanishes; this is a vector-calculus identity used in field theory."], ["Electrodynamics", "In Gauss's law, how do you determine charge enclosed by a spherical Gaussian surface when ρ=ρ(r)?", "Q_enc=∫₀ʳ ρ(r′)4πr′²dr′", "Integrate the volume charge density over the volume inside the Gaussian radius; the spherical volume element is 4πr′²dr′."], ["Electrodynamics", "For the charged insulating sphere problem with radial density ρ(r)=ρ₀(1−ar/R), what is the essential first step?", "Integrate ρ(r′) over the enclosed spherical volume", "Use Q_enc(r)=4π∫₀ʳρ(r′)r′²dr′, then apply Gauss's law to obtain the field."], ["Quantum Mechanics", "For a wavefunction ψ(x), what quantity gives the probability density?", "|ψ(x)|²", "Born rule: probability density is the modulus squared, not ψ itself."], ["Quantum Mechanics", "What condition must a wavefunction satisfy to represent a normalized state?", "∫|ψ(x)|² dx = 1", "Normalization makes total probability over the domain equal to one."], ["Quantum Mechanics", "How do you calculate the expectation value of an observable A in state ψ?", "⟨A⟩=∫ψ* Â ψ dx", "Use the operator between ψ* and ψ, integrating over the state domain."], ["Quantum Mechanics", "If ψ is an eigenstate of Â with eigenvalue a, what is Âψ?", "aψ", "This is the defining eigenvalue equation."], ["Quantum Mechanics", "What does a measurement of an observable return for an eigenstate?", "Its eigenvalue", "An eigenstate of the measured operator gives the corresponding eigenvalue with certainty."], ["Quantum Mechanics", "For two operators, how is the commutator defined?", "[A,B]=AB−BA", "The order matters; generally AB and BA need not be equal."], ["Quantum Mechanics", "What does ⟨x⟩ represent?", "The expectation value (mean) of position", "It is a probability-weighted average, not necessarily the position of a single measurement."], ["Quantum Mechanics", "What is the normalization integral for a 1D state over its full domain?", "∫ψ*(x)ψ(x) dx = 1", "Equivalent to ∫|ψ(x)|²dx=1."], ["Thermodynamics", "For quasistatic pressure-volume work, what integral did we use?", "W=∫ P dV", "The pressure is integrated along the process path in the P–V diagram."], ["Thermodynamics", "With dW=P dV, is expansion work by the gas positive or negative?", "Positive", "During expansion dV>0, so work done by the system is positive in this convention."], ["Thermodynamics", "In a P–V graph, what does the signed area under the process curve represent?", "Work, ∫P dV", "Area is positive for expansion and negative for compression under our convention."], ["Thermodynamics", "For constant pressure from V₁ to V₂, what is the work?", "P(V₂−V₁)", "Take P outside the integral because it is constant."], ["Thermodynamics", "Q32 · For the specific pressure–volume path we solved (not the constant-pressure case), what final expression did we obtain?", "¼(V₂−V₁)(P₁+3P₂)", "This is the path-specific Q32 result. Do not replace it with the separate constant-pressure formula P(V₂−V₁); use Q32’s given path and limits."], ["Thermodynamics", "In Q32, what was the key calculation check?", "Use the correct path expression and limits in ∫P dV", "The mistake was in the integration/algebra step; the recovered answer was option (1)."]];
+const emojis=["🪐","⚡","🌡️","🧠","🧲","🌌","🔬","🚀","📐","🧪"];
+let custom=[];try{custom=JSON.parse(localStorage.getItem("pq_custom_v2")||"[]")}catch(e){}
+let xp=+(localStorage.getItem("pq_xp_v2")||0),streak=+(localStorage.getItem("pq_streak_v2")||0),best=+(localStorage.getItem("pq_best_v2")||0),mastered=+(localStorage.getItem("pq_mastered_v2")||0),lastDay=localStorage.getItem("pq_day_v2")||"",daily=+(localStorage.getItem("pq_daily_v2")||0),misses=JSON.parse(localStorage.getItem("pq_misses_v2")||"[]");
+let deck=[],idx=0,hit=0,roundXP=0,answered=false,selected="All",isReview=false;
+const $=x=>document.getElementById(x);
+function allCards(){return [...base,...custom]}
+function subjects(){return [...new Set(allCards().map(c=>c[0]))]}
+function syncSubjects(){let names=subjects();$("tiles").innerHTML=names.map((s,i)=>`<button class="tile ${selected===s?"active":""}" data-s="${esc(s)}">${emojis[i%emojis.length]} ${esc(s)}</button>`).join("");document.querySelectorAll(".tile").forEach(b=>b.onclick=()=>{selected=b.dataset.s;syncSubjects();start();showPage("practicePage")});$("path").innerHTML=Array.from({length:Math.max(5,Math.min(12,allCards().length))},(_,i)=>`<button class="pathnode ${i===0?"active":i<daily?"done":""}" aria-label="Revision round ${i+1}" onclick="start();showPage('practicePage')">${i<daily?"★":i===0?"✦":"🔒"}<span class="tiny">${i===0?"Start a quest":i<daily?"Completed":"Next little step"}</span></button>`).join("");}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function shuffle(a){
+ const out=[...a];
+ for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}
+ return out
+}
+function stats(){ $("xp").textContent=xp;$("streak").textContent=streak;$("best").textContent=best;$("mastered").textContent=mastered;$("goaltext").textContent=Math.min(daily,5)+" / 5 cards";$("goalbar").style.width=Math.min(daily/5*100,100)+"%";$("hello").textContent=daily>=5?"Daily quest complete! Take a peaceful break.":"A little physics, a little peace. Ready for today's tiny quest?";$("buddy").textContent=daily>=5?"🦉✨":"🦉";$("streakBig").textContent=streak;$("streakbar").style.width=Math.min(daily/5*100,100)+"%";$("streaknote").textContent="Today's progress: "+Math.min(daily,5)+" of 5 cards.";$("xpBig").textContent=xp}
+function showPage(id){document.querySelectorAll(".subpage").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.page===id))}
+document.querySelectorAll(".navbtn").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+function start(review=false){isReview=review;let list=review?misses:allCards().filter(c=>selected==="All"||c[0]===selected);if(!list.length){toast("This world is waiting for its first lesson card.");return}deck=shuffle([...list]).slice(0,5);idx=0;hit=0;roundXP=0;$("quiz").style.display="block";$("done").style.display="none";render()}
+
+let mode="mcq",selectedBtn=null,attempted=false,attemptXPGiven=false,correctXPGiven=false,answerData=null;
+let soundOn=true,audioCtx=null;
+// Haptics: one clear, slightly stronger pulse per touch (avoids double vibration).
+function buzz(pattern=26){try{if(navigator.vibrate)navigator.vibrate(pattern)}catch(e){}}
+document.addEventListener("pointerdown",e=>{
+ if(e.target.closest("button,[role=button],.choice,.matchitem"))buzz(26)
+},true);
+const celebrationSets=[["✨","💫","⭐","🩵"],["🌟","🎉","✨","🪄"],["🦉","💛","🌈","✨"],["💎","🫧","⭐","💙"],["🎊","🌼","✨","🪷"]];
+function celebrate(kind="correct"){
+ buzz(kind==="quest"?[35,28,55,30,75]:[24,22,38]);
+ const layer=document.createElement("div");layer.className="quest-celebrate";
+ if(Math.random()>.35){let flash=document.createElement("div");flash.className="quest-flash";layer.appendChild(flash)}
+ const set=celebrationSets[Math.floor(Math.random()*celebrationSets.length)];
+ for(let i=0;i<10;i++){let el=document.createElement("span");el.className="quest-spark";el.textContent=set[Math.floor(Math.random()*set.length)];el.style.left=(8+Math.random()*84)+"%";el.style.top=(28+Math.random()*48)+"%";el.style.animationDelay=(Math.random()*.16)+"s";el.style.fontSize=(16+Math.random()*20)+"px";layer.appendChild(el)}
+ document.body.appendChild(layer);setTimeout(()=>layer.remove(),1250);
+ {
+  let bird=document.createElement("div");bird.className="quest-mascot quest-bird";
+  bird.innerHTML='<span class="bird-face">'+(kind==="quest"?"🦉": ["🦉","🐦","✨"][Math.floor(Math.random()*3)])+'</span>';
+  if(kind==="quest"){let bubble=document.createElement("div");bubble.className="bird-speech";bubble.textContent=["Quest complete!","Brain snack finished!","You did it!"][Math.floor(Math.random()*3)];bird.appendChild(bubble)}
+  document.body.appendChild(bird);setTimeout(()=>bird.remove(),kind==="quest"?2600:1600)
+ }
+ const card=$("quiz");if(card){card.style.animation="questGlow .7s ease-out";setTimeout(()=>card.style.animation="",720)}
+}
+
+function tone(freq,duration=0.09,type="sine",vol=.045){
+ if(!soundOn)return;
+ try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();
+ let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.setValueAtTime(freq,audioCtx.currentTime);
+ g.gain.setValueAtTime(vol,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);
+ o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration)}catch(e){}
+}
+function sfx(name){if(name==="tap")tone(540,.045,"sine",.025);if(name==="right"){tone(660,.09,"sine");setTimeout(()=>tone(880,.13,"sine"),75)}
+ if(name==="wrong"){tone(220,.12,"triangle",.035);setTimeout(()=>tone(185,.1,"triangle",.025),90)}
+ if(name==="reward"){[523,659,784,1046].forEach((n,i)=>setTimeout(()=>tone(n,.15,"sine",.035),i*85))}}
+$("soundToggle").onclick=()=>{soundOn=!soundOn;$("soundToggle").textContent=soundOn?"🔊":"🔇";if(soundOn)sfx("tap")};
+function render(){
+ answered=false;selectedBtn=null;attempted=false;attemptXPGiven=false;correctXPGiven=false;
+ let q=deck[idx];$("topic").textContent=q[0].toUpperCase()+" · "+(isReview?"RETRY QUEST":"QUICK QUEST");
+ $("count").textContent=`${idx+1} / ${deck.length}`;$("question").textContent=q[1];
+ $("feedback").className="explain";$("feedback").textContent="";$("next").disabled=true;$("next").textContent="Check it!";
+ $("answers").innerHTML="";
+ let cardIndex=idx%4;
+ // Four gentle activity styles, all derived directly from the saved study cards.
+ if(cardIndex===1){mode="tf";$("modeHint").textContent="TRUE OR FALSE · Tap one, then check";
+ let same=allCards().filter(c=>c[0]===q[0]&&c[2]!==q[2]);let isTrue=Math.random()<.5;
+ let claim=isTrue?q[2]:((same.length?same[Math.floor(Math.random()*same.length)][2]:"Not enough information"));
+ answerData={correct:isTrue?"TRUE":"FALSE",statement:claim};
+ $("question").textContent="True or false?\n"+q[1].replace(/\?$/,"")+" → "+claim;
+ ["TRUE","FALSE"].forEach((a,i)=>addChoice(a,""+(i+1),a));
+ }else if(cardIndex===2){mode="match";$("modeHint").textContent="MATCH THE IDEA · Choose the answer that belongs";
+ $("question").textContent="Find the matching answer:\n"+q[1];
+ renderMatch(q);
+ }else if(cardIndex===3){mode="recall";$("modeHint").textContent="QUICK RECALL · Pick the idea you remember";
+ $("question").textContent="Which idea completes this recall?\n"+q[1];
+ let pool=allCards().filter(c=>c[0]===q[0]&&c[2]!==q[2]).map(c=>c[2]);
+ let opts=shuffle([...new Set([q[2],...shuffle(pool).slice(0,3)])]);
+ opts.forEach((a,i)=>addChoice(a,""+("ABCD"[i]),a));
+ }else{mode="mcq";$("modeHint").textContent="MULTIPLE CHOICE · Choose, then check";
+ let pool=allCards().filter(c=>c[0]===q[0]&&c[2]!==q[2]).map(c=>c[2]);
+ let opts=shuffle([...new Set([q[2],...shuffle(pool).slice(0,3)])]);
+ opts.forEach((a,i)=>addChoice(a,""+("ABCD"[i]),a));
+ }
+ $("skip").disabled=false;
+}
+
+let matchLeft=null,matchDone=0,matchWrong=false,matchPairs=[];
+function renderMatch(q){
+ // Matching uses unique answer labels. Identical answers (e.g. two different
+ // identities that both equal 0) would otherwise create an ambiguous board.
+ const norm=value=>String(value).replace(/\s+/g," ").trim().toLocaleLowerCase();
+ const candidates=allCards().filter(c=>c[1]!==q[1]);
+ const uniqueByAnswer=new Map();
+ for(const c of shuffle(candidates)){
+  const key=norm(c[2]);
+  if(key && !uniqueByAnswer.has(key))uniqueByAnswer.set(key,c);
+ }
+ const extras=shuffle([...uniqueByAnswer.values()]).slice(0,2);
+ matchPairs=shuffle([q,...extras]);
+ // If this subject has too few distinct answers, keep the round valid and
+ // draw only genuinely distinct pairs from the verified revision card bank.
+ matchLeft=null;matchDone=0;matchWrong=false;answerData={};
+ let board=document.createElement("div");board.className="matchboard";board.id="matchboard";
+ let left=document.createElement("div"),right=document.createElement("div");left.className=right.className="matchcol";
+ left.id="matchleft";right.id="matchright";
+ matchPairs.forEach((c,i)=>{let b=document.createElement("button");b.className="matchitem";b.textContent=c[1];b.dataset.pair=i;b.onclick=()=>{if(b.classList.contains("paired"))return;matchLeft=b;document.querySelectorAll("#matchleft .matchitem").forEach(x=>x.classList.remove("active"));b.classList.add("active");sfx("tap");$("next").disabled=true;$("next").textContent="Match the answer"};left.appendChild(b)});
+ shuffle(matchPairs.map((c,i)=>({answer:c[2],pair:i}))).forEach((item)=>{let b=document.createElement("button");b.className="matchitem";b.textContent=item.answer;b.dataset.pair=item.pair;b.onclick=()=>matchTap(b);right.appendChild(b)});
+ board.append(left,right);$("answers").appendChild(board);
+ $("next").disabled=true;$("next").textContent="Match the answer";
+}
+function matchTap(btn){
+ if(!matchLeft||btn.classList.contains("paired"))return;
+ let good=btn.dataset.pair===matchLeft.dataset.pair;
+ if(good){
+  btn.classList.add("paired");matchLeft.classList.add("paired");matchLeft.classList.remove("active");matchLeft=null;matchDone++;sfx("right");celebrate("correct");
+  if(matchDone===matchPairs.length){
+   answered=true;hit++;xp+=12;mastered++;misses=misses.filter(m=>m[1]!==deck[idx][1]);
+   let f=$("feedback");f.className="explain on";f.innerHTML="<strong>🧩 Perfect connections! +12 XP</strong>Three ideas, gently connected. That's active recall.";
+   updateDailyAndSave();$("next").disabled=false;$("next").textContent=idx===deck.length-1?"Collect rewards!":"Continue →";
+  }
+ }else{
+  btn.classList.add("bad");setTimeout(()=>btn.classList.remove("bad"),360);sfx("wrong");
+  if(!matchWrong){xp+=2;roundXP+=2;matchWrong=true}
+  let f=$("feedback");f.className="explain on";f.innerHTML="<strong>🌱 Not that pair yet.</strong>Keep the question selected and try another answer.";
+  $("next").disabled=true;
+ }
+ stats();
+}
+function updateDailyAndSave(){
+ let today=new Date().toLocaleDateString("en-CA");
+ if(lastDay!==today){if(lastDay){let yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);let y=yesterday.toLocaleDateString("en-CA");streak=lastDay===y?streak+1:1}else streak=1;lastDay=today;daily=0}
+ daily++;best=Math.max(best,streak);
+ ["pq_xp_v2","pq_streak_v2","pq_best_v2","pq_mastered_v2","pq_day_v2","pq_daily_v2","pq_misses_v2"].forEach((k,i)=>localStorage.setItem(k,[xp,streak,best,mastered,lastDay,daily,JSON.stringify(misses)][i]));
+ stats();if(daily===5)toast("🎉 Daily brain snack complete! Go recharge.");
+}
+function addChoice(label,letter,value){
+ let b=document.createElement("button");b.className="choice";b.innerHTML=`<span class="letter">${esc(letter)}</span><span>${esc(label)}</span>`;
+ b.onclick=()=>{if(answered)return;selectedBtn=b;document.querySelectorAll(".choice").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");$("next").disabled=false;$("next").textContent=attempted?"Check again!":"Check it!";sfx("tap")};
+ b.dataset.value=value;$("answers").appendChild(b)
+}
+function choose(){
+ if(answered||!selectedBtn)return;
+ let q=deck[idx],good=selectedBtn.dataset.value===answerData?.correct;
+ if(mode!=="tf")good=selectedBtn.dataset.value===q[2];
+ if(good){
+  answered=true;selectedBtn.classList.remove("selected");selectedBtn.classList.add("correct");
+  if(!correctXPGiven){hit++;xp+=12;roundXP+=12;mastered++;correctXPGiven=true}
+  misses=misses.filter(m=>m[1]!==q[1]);
+  sfx("right");celebrate("correct");$("next").disabled=false;$("next").textContent=idx===deck.length-1?"Collect rewards!":"Continue →";
+  let f=$("feedback");f.className="explain on";f.innerHTML=`<strong>✨ Lovely! +12 XP</strong>${esc(q[3])}`;
+ }else{
+  attempted=true;selectedBtn.classList.remove("selected");selectedBtn.classList.add("miss");
+  if(!attemptXPGiven){xp+=2;roundXP+=2;attemptXPGiven=true}
+  if(!misses.some(m=>m[1]===q[1]))misses.push(q);
+  sfx("wrong");$("next").disabled=false;$("next").textContent="Try another answer";
+  let f=$("feedback");f.className="explain on";f.innerHTML=`<strong>🌱 Almost! You can change your choice.</strong>Take a breath, choose another option, and check again.`;
+ }
+ if(good)updateDailyAndSave();else{["pq_xp_v2","pq_misses_v2"].forEach((k,i)=>localStorage.setItem(k,[xp,JSON.stringify(misses)][i]));stats()}
+}
+function next(){if(!answered){choose();return}idx++;if(idx>=deck.length){sfx("reward");finish()}else render()}
+function finish(){celebrate("quest");$("quiz").style.display="none";$("done").style.display="block";let earned=roundXP;$("winemoji").textContent=hit===deck.length?"🏆":"🎊";$("winTitle").textContent=hit===deck.length?"Perfect little quest!":"Quest complete!";$("result").textContent=`${hit} correct out of ${deck.length}. You made progress without a marathon. Keep your brain snack short and sweet.`;$("reward").textContent=`✨ +${earned} XP · ${hit} wins`;$("review").style.display=misses.length?"block":"none";stats()}
+function toast(t){$("toast").textContent=t;$("toast").style.display="block";setTimeout(()=>{$("toast").style.display="none"},2200)}
+$("next").onclick=next;$("skip").onclick=()=>{idx++;if(idx>=deck.length)finish();else render()};$("again").onclick=()=>start();$("review").onclick=()=>start(true);
+$("save").onclick=()=>{let parsed=$("custom").value.split("\n").map(l=>l.split("|").map(x=>x.trim())).filter(p=>p.length>=3&&p[0]&&p[1]&&p[2]).map(p=>[p[0],p[1],p[2],p[3]||"Recall the rule, assumptions, and units."]);custom.push(...parsed);localStorage.setItem("pq_custom_v2",JSON.stringify(custom));$("custom").value="";$("saved").textContent=`Added ${parsed.length} card(s). A new subject tile appears automatically if needed.`;syncSubjects();start()};
+$("export").onclick=()=>{let blob=new Blob([JSON.stringify(custom,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="physics-quest-cards.json";a.click();URL.revokeObjectURL(url)};
+syncSubjects();stats();start();showPage("homePage");
+</script></body></html>
