@@ -1,176 +1,194 @@
 [
   [
     "Electrodynamics",
-    "For a sufficiently smooth vector field, what is ∇·(∇×A)?",
-    "Divergence of curl: ∇·(∇×A)=0",
-    "The divergence of a curl is identically zero; this vector-calculus identity was part of our groundwork."
-  ],
-  [
-    "Electrodynamics",
-    "For a sufficiently smooth scalar field, what is ∇×(∇φ)?",
-    "Curl of gradient: ∇×(∇φ)=0",
-    "The curl of a gradient vanishes; this is a vector-calculus identity used in field theory."
-  ],
-  [
-    "Electrodynamics",
-    "In Gauss's law, how do you determine charge enclosed by a spherical Gaussian surface when ρ=ρ(r)?",
-    "Q_enc=∫₀ʳ ρ(r′)4πr′²dr′",
-    "Integrate the volume charge density over the volume inside the Gaussian radius; the spherical volume element is 4πr′²dr′."
-  ],
-  [
-    "Electrodynamics",
-    "For the charged insulating sphere problem with radial density ρ(r)=ρ₀(1−ar/R), what is the essential first step?",
-    "Integrate ρ(r′) over the enclosed spherical volume",
-    "Use Q_enc(r)=4π∫₀ʳρ(r′)r′²dr′, then apply Gauss's law to obtain the field."
-  ],
-  [
-    "Quantum Mechanics",
-    "For a wavefunction ψ(x), what quantity gives the probability density?",
-    "|ψ(x)|²",
-    "Born rule: probability density is the modulus squared, not ψ itself."
-  ],
-  [
-    "Quantum Mechanics",
-    "What condition must a wavefunction satisfy to represent a normalized state?",
-    "∫|ψ(x)|² dx = 1",
-    "Normalization makes total probability over the domain equal to one."
-  ],
-  [
-    "Quantum Mechanics",
-    "How do you calculate the expectation value of an observable A in state ψ?",
-    "⟨A⟩=∫ψ* Â ψ dx",
-    "Use the operator between ψ* and ψ, integrating over the state domain."
-  ],
-  [
-    "Quantum Mechanics",
-    "If ψ is an eigenstate of Â with eigenvalue a, what is Âψ?",
-    "aψ",
-    "This is the defining eigenvalue equation."
-  ],
-  [
-    "Quantum Mechanics",
-    "What does a measurement of an observable return for an eigenstate?",
-    "Its eigenvalue",
-    "An eigenstate of the measured operator gives the corresponding eigenvalue with certainty."
-  ],
-  [
-    "Quantum Mechanics",
-    "For two operators, how is the commutator defined?",
-    "[A,B]=AB−BA",
-    "The order matters; generally AB and BA need not be equal."
-  ],
-  [
-    "Quantum Mechanics",
-    "What does ⟨x⟩ represent?",
-    "The expectation value (mean) of position",
-    "It is a probability-weighted average, not necessarily the position of a single measurement."
-  ],
-  [
-    "Thermodynamics",
-    "For quasistatic pressure-volume work, what integral did we use?",
-    "W=∫ P dV",
-    "The pressure is integrated along the process path in the P–V diagram."
-  ],
-  [
-    "Thermodynamics",
-    "With dW=P dV, is expansion work by the gas positive or negative?",
-    "Positive",
-    "During expansion dV>0, so work done by the system is positive in this convention."
-  ],
-  [
-    "Thermodynamics",
-    "For constant pressure from V₁ to V₂, what is the work?",
-    "P(V₂−V₁)",
-    "Take P outside the integral because it is constant."
-  ],
-  [
-    "Thermodynamics",
-    "A gas expands from V₁ to V₂ along a path whose mean pressure over volume is (P₁+3P₂)/4. What is the work done by the gas?",
-    "¼(V₂−V₁)(P₁+3P₂)",
-    "W=∫P dV = mean pressure × (V₂−V₁). This preserves the path-specific result; it is not the original PYQ wording."
-  ],
-  [
-    "Quantum Mechanics",
-    "For a particle in a one-dimensional potential V(x), what is the position-space Hamiltonian?",
-    "Ĥ = −(ℏ²/2m)d²/dx² + V(x)",
-    "The kinetic-energy operator is a second derivative, and the potential acts by multiplication."
-  ],
-  [
-    "Quantum Mechanics",
-    "On a solution of the time-dependent Schrödinger equation, how is ĤΨ related to its time derivative?",
-    "ĤΨ = iℏ∂Ψ/∂t",
-    "This equality holds on Schrödinger solutions; it does not replace the spatial Hamiltonian on arbitrary functions."
-  ],
-  [
-    "Quantum Mechanics",
-    "Does the time-independent Schrödinger equation imply zero kinetic energy?",
+    "A smooth vector field is the curl of A. Can its divergence be nonzero?",
     "No",
-    "The energy eigenvalue includes kinetic and potential energy. Inside an infinite well with V=0, the energy is kinetic."
+    "∇·(∇×A)=0 for sufficiently smooth A."
+  ],
+  [
+    "Electrodynamics",
+    "A smooth electrostatic potential generates E=−∇φ. What is ∇×E?",
+    "0",
+    "The curl of a gradient vanishes."
+  ],
+  [
+    "Electrodynamics",
+    "A spherical charge distribution has density ρ(r). Which integral counts all charge inside radius r?",
+    "4π∫₀ʳρ(s)s² ds",
+    "A thin spherical shell has volume 4πs² ds."
+  ],
+  [
+    "Electrodynamics",
+    "Inside a sphere of radius R, ρ(r)=ρ₀(1−ar/R). For 0<r<R, what charge lies inside radius r?",
+    "4πρ₀(r³/3−ar⁴/(4R))",
+    "Integrate the density times the spherical shell volume from 0 to r."
   ],
   [
     "Quantum Mechanics",
-    "When applying p̂² to ψ(x), do you square ψ or apply the momentum operator twice?",
-    "Apply the momentum operator twice: p̂²ψ = −ℏ²d²ψ/dx²",
-    "Squaring a differential operator means composing it with itself, not squaring the wavefunction."
+    "At a point ψ=2i in suitable units. What is the probability density there?",
+    "4",
+    "Density is |ψ|², not ψ²."
+  ],
+  [
+    "Quantum Mechanics",
+    "A normalized wavefunction is multiplied by 2. What is its new normalization integral?",
+    "4",
+    "The integral of |2ψ|² is four times the original integral."
+  ],
+  [
+    "Quantum Mechanics",
+    "For a normalized state ψ, which integral gives the mean of observable A?",
+    "∫ψ* Âψ dx",
+    "Apply the operator to ψ, multiply by ψ*, then integrate."
+  ],
+  [
+    "Quantum Mechanics",
+    "An operator obeys Âψ=−3ψ. What is its eigenvalue for ψ?",
+    "−3",
+    "The eigenvalue is the scalar multiplying the unchanged state."
+  ],
+  [
+    "Quantum Mechanics",
+    "A system is in an eigenstate of the observable being measured, with eigenvalue a. What outcome occurs?",
+    "a with certainty",
+    "An eigenstate yields its corresponding eigenvalue with certainty."
+  ],
+  [
+    "Quantum Mechanics",
+    "If ABψ and BAψ agree for every ψ in their common domain, what is [A,B]?",
+    "0",
+    "The commutator is AB−BA."
+  ],
+  [
+    "Quantum Mechanics",
+    "A position measurement gives −2 m or +2 m with equal probability. What is ⟨x⟩?",
+    "0 m",
+    "The probability-weighted mean need not be a possible individual outcome."
   ],
   [
     "Thermodynamics",
-    "Two ideal gases containing N₁ and N₂ particles occupy volumes V₁ and V₂. After removal of the partition, the common temperature is T and total volume is fixed. What is the final pressure?",
+    "A piston is locked while gas pressure increases. What is the pressure-volume work done by the gas?",
+    "Zero",
+    "W=∫P dV; the volume never changes."
+  ],
+  [
+    "Thermodynamics",
+    "A gas is compressed quasistatically at positive pressure. What is the sign of work done by the gas?",
+    "Negative",
+    "dV<0, so P dV<0."
+  ],
+  [
+    "Thermodynamics",
+    "A gas expands at constant pressure 2 Pa from 1 m³ to 4 m³. What work does it do?",
+    "6 J",
+    "W=PΔV=2×3 J."
+  ],
+  [
+    "Thermodynamics",
+    "A gas expands from V₁ to V₂. Pressure changes linearly from P₁ to P₂ over the first half of ΔV, then stays at P₂ for the second half. What is its work?",
+    "¼(V₂−V₁)(P₁+3P₂)",
+    "Add the trapezium area ΔV(P₁+P₂)/4 and rectangle area ΔV P₂/2. This practice path preserves the solved result."
+  ],
+  [
+    "Quantum Mechanics",
+    "A particle moves in a one-dimensional potential V(x). Which operator represents total energy?",
+    "−(ℏ²/2m)d²/dx² + V(x)",
+    "Kinetic energy is a negative second derivative; potential acts by multiplication."
+  ],
+  [
+    "Quantum Mechanics",
+    "For a solution Ψ of the time-dependent Schrödinger equation, which expression equals ĤΨ?",
+    "iℏ∂Ψ/∂t",
+    "This equality holds on solutions of the Schrödinger equation."
+  ],
+  [
+    "Quantum Mechanics",
+    "Inside an infinite square well where V=0, a stationary state has E>0. What accounts for that energy?",
+    "Kinetic energy",
+    "Stationary does not mean motionless or zero kinetic energy."
+  ],
+  [
+    "Quantum Mechanics",
+    "Apply p̂² to the formal test function ψ(x)=x². What results?",
+    "−2ℏ²",
+    "p̂²=−ℏ²d²/dx². Differentiate twice, rather than squaring ψ."
+  ],
+  [
+    "Thermodynamics",
+    "Two ideal gases with N₁ and N₂ particles occupy volumes V₁ and V₂. The partition is removed in a rigid container. At final common temperature T, what is the pressure?",
     "(N₁+N₂)k_B T/(V₁+V₂)",
-    "Apply the ideal-gas equation to the combined particle number and total volume at the final temperature."
+    "Use total particle number and total volume in PV=Nk_BT."
   ],
   [
     "Quantum Mechanics",
-    "For two orthonormal states uₘ and uₙ, what is their inner product?",
-    "δₘₙ",
-    "The overlap is one for equal indices and zero otherwise."
+    "What is the overlap ⟨u₁|u₂⟩ of two different orthonormal basis states?",
+    "0",
+    "Different orthonormal basis states have zero overlap."
   ],
   [
     "Quantum Mechanics",
-    "If ψ=Σ cₙuₙ in an orthonormal basis, how do you extract cₘ?",
-    "⟨uₘ|ψ⟩",
-    "Project onto uₘ; orthonormality eliminates the other terms."
+    "A state ψ=c₁u₁+c₂u₂ is expanded in an orthonormal basis. Which projection isolates c₂?",
+    "⟨u₂|ψ⟩",
+    "Orthogonality eliminates u₁ and normalization leaves c₂."
   ],
   [
     "Electrodynamics",
-    "In spherical coordinates, what is ∂r̂/∂θ?",
+    "At fixed φ, in which direction does the radial unit vector change as θ increases?",
     "θ̂",
-    "At fixed φ, increasing polar angle rotates r̂ toward θ̂."
+    "∂r̂/∂θ=θ̂."
   ],
   [
     "Electrodynamics",
-    "In spherical coordinates, what is ∂θ̂/∂θ?",
+    "At fixed φ, what is ∂θ̂/∂θ in spherical coordinates?",
     "−r̂",
-    "Differentiating the polar unit vector at fixed φ gives the negative radial unit vector."
+    "The polar unit vector rotates toward the negative radial direction."
   ],
   [
     "Electrodynamics",
-    "In spherical coordinates, what is ∂θ̂/∂φ?",
-    "cosθ φ̂",
-    "Differentiate the Cartesian components at fixed θ."
+    "At the equator θ=π/2, how does θ̂ change as φ varies?",
+    "It does not change.",
+    "∂θ̂/∂φ=cosθ φ̂, which vanishes there."
   ],
   [
     "Electrodynamics",
-    "At fixed r and θ, what is the arc length element for an azimuthal change dφ?",
-    "r sinθ dφ",
-    "The circle traced by changing φ has radius r sinθ."
+    "On a sphere of radius 2 m at θ=30°, φ changes by 0.1 rad. What arc length is travelled?",
+    "0.1 m",
+    "The azimuthal circle radius is r sinθ; ds=r sinθ |dφ|."
   ],
   [
     "Electrodynamics",
-    "What is the distance element at fixed r and φ for a polar change dθ?",
-    "r dθ",
-    "The polar motion follows a circle of radius r."
+    "On a sphere of radius 2 m, θ increases by 0.1 rad at fixed φ. What arc length is travelled?",
+    "0.2 m",
+    "Polar motion follows a circle of radius r; ds=r|dθ|."
   ],
   [
     "Electrodynamics",
-    "What is the vorticity of a velocity field v?",
+    "Which derivative of a velocity field v measures vorticity?",
     "∇×v",
-    "Vorticity measures local rotation; it vanishes for an irrotational flow."
+    "Vorticity is curl; zero vorticity means no local rigid-body rotation."
   ],
   [
     "Electrodynamics",
-    "What is ∇·(r̂/r²) in the distributional sense in three dimensions?",
+    "F=r̂/r² has zero divergence away from the origin. What is its distributional divergence including the origin?",
     "4πδ³(r)",
-    "It vanishes away from the origin; the flux through a sphere enclosing the origin is 4π."
+    "The flux through every sphere enclosing the origin is 4π."
+  ],
+  [
+    "Thermodynamics",
+    "Two ideal gases at the same T and pressure P occupy separate parts of a rigid container. After removing the partition and keeping T fixed, what is the final pressure?",
+    "P",
+    "Each gas initially satisfies Nᵢk_BT=PVᵢ; the combined pressure stays P."
+  ],
+  [
+    "Thermodynamics",
+    "Two equal-volume compartments contain ideal gases at the same T with pressures P and 3P. After mixing at that temperature, what is the final pressure?",
+    "2P",
+    "Total pressure is (PV+3PV)/(2V)=2P."
+  ],
+  [
+    "Thermodynamics",
+    "A rigid container holds a fixed number of ideal-gas particles. If the absolute equilibrium temperature doubles, what happens to pressure?",
+    "It doubles.",
+    "At fixed N and V, PV=Nk_BT gives P proportional to T."
   ]
 ]
