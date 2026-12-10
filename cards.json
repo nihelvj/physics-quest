@@ -1,20 +1,134 @@
 [
-  ["Electrodynamics", "For a sufficiently smooth vector field, what is ∇·(∇×A)?", "Divergence of curl: ∇·(∇×A)=0", "The divergence of a curl is identically zero; this vector-calculus identity was part of our groundwork."],
-  ["Electrodynamics", "For a sufficiently smooth scalar field, what is ∇×(∇φ)?", "Curl of gradient: ∇×(∇φ)=0", "The curl of a gradient vanishes; this is a vector-calculus identity used in field theory."],
-  ["Electrodynamics", "In Gauss's law, how do you determine charge enclosed by a spherical Gaussian surface when ρ=ρ(r)?", "Q_enc=∫₀ʳ ρ(r′)4πr′²dr′", "Integrate the volume charge density over the volume inside the Gaussian radius; the spherical volume element is 4πr′²dr′."],
-  ["Electrodynamics", "For the charged insulating sphere problem with radial density ρ(r)=ρ₀(1−ar/R), what is the essential first step?", "Integrate ρ(r′) over the enclosed spherical volume", "Use Q_enc(r)=4π∫₀ʳρ(r′)r′²dr′, then apply Gauss's law to obtain the field."],
-  ["Quantum Mechanics", "For a wavefunction ψ(x), what quantity gives the probability density?", "|ψ(x)|²", "Born rule: probability density is the modulus squared, not ψ itself."],
-  ["Quantum Mechanics", "What condition must a wavefunction satisfy to represent a normalized state?", "∫|ψ(x)|² dx = 1", "Normalization makes total probability over the domain equal to one."],
-  ["Quantum Mechanics", "How do you calculate the expectation value of an observable A in state ψ?", "⟨A⟩=∫ψ* Â ψ dx", "Use the operator between ψ* and ψ, integrating over the state domain."],
-  ["Quantum Mechanics", "If ψ is an eigenstate of Â with eigenvalue a, what is Âψ?", "aψ", "This is the defining eigenvalue equation."],
-  ["Quantum Mechanics", "What does a measurement of an observable return for an eigenstate?", "Its eigenvalue", "An eigenstate of the measured operator gives the corresponding eigenvalue with certainty."],
-  ["Quantum Mechanics", "For two operators, how is the commutator defined?", "[A,B]=AB−BA", "The order matters; generally AB and BA need not be equal."],
-  ["Quantum Mechanics", "What does ⟨x⟩ represent?", "The expectation value (mean) of position", "It is a probability-weighted average, not necessarily the position of a single measurement."],
-  ["Quantum Mechanics", "What is the normalization integral for a 1D state over its full domain?", "∫ψ*(x)ψ(x) dx = 1", "Equivalent to ∫|ψ(x)|²dx=1."],
-  ["Thermodynamics", "For quasistatic pressure-volume work, what integral did we use?", "W=∫ P dV", "The pressure is integrated along the process path in the P–V diagram."],
-  ["Thermodynamics", "With dW=P dV, is expansion work by the gas positive or negative?", "Positive", "During expansion dV>0, so work done by the system is positive in this convention."],
-  ["Thermodynamics", "In a P–V graph, what does the signed area under the process curve represent?", "Work, ∫P dV", "Area is positive for expansion and negative for compression under our convention."],
-  ["Thermodynamics", "For constant pressure from V₁ to V₂, what is the work?", "P(V₂−V₁)", "Take P outside the integral because it is constant."],
-  ["Thermodynamics", "Q32 · For the specific pressure–volume path we solved (not the constant-pressure case), what final expression did we obtain?", "¼(V₂−V₁)(P₁+3P₂)", "This is the path-specific Q32 result. Do not replace it with the separate constant-pressure formula P(V₂−V₁); use Q32’s given path and limits."],
-  ["Thermodynamics", "In Q32, what was the key calculation check?", "Use the correct path expression and limits in ∫P dV", "The mistake was in the integration/algebra step; the recovered answer was option (1)."]
+  [
+    "Electrodynamics",
+    "For a sufficiently smooth vector field, what is ∇·(∇×A)?",
+    "Divergence of curl: ∇·(∇×A)=0",
+    "The divergence of a curl is identically zero; this vector-calculus identity was part of our groundwork."
+  ],
+  [
+    "Electrodynamics",
+    "For a sufficiently smooth scalar field, what is ∇×(∇φ)?",
+    "Curl of gradient: ∇×(∇φ)=0",
+    "The curl of a gradient vanishes; this is a vector-calculus identity used in field theory."
+  ],
+  [
+    "Electrodynamics",
+    "In Gauss's law, how do you determine charge enclosed by a spherical Gaussian surface when ρ=ρ(r)?",
+    "Q_enc=∫₀ʳ ρ(r′)4πr′²dr′",
+    "Integrate the volume charge density over the volume inside the Gaussian radius; the spherical volume element is 4πr′²dr′."
+  ],
+  [
+    "Electrodynamics",
+    "For the charged insulating sphere problem with radial density ρ(r)=ρ₀(1−ar/R), what is the essential first step?",
+    "Integrate ρ(r′) over the enclosed spherical volume",
+    "Use Q_enc(r)=4π∫₀ʳρ(r′)r′²dr′, then apply Gauss's law to obtain the field."
+  ],
+  [
+    "Quantum Mechanics",
+    "For a wavefunction ψ(x), what quantity gives the probability density?",
+    "|ψ(x)|²",
+    "Born rule: probability density is the modulus squared, not ψ itself."
+  ],
+  [
+    "Quantum Mechanics",
+    "What condition must a wavefunction satisfy to represent a normalized state?",
+    "∫|ψ(x)|² dx = 1",
+    "Normalization makes total probability over the domain equal to one."
+  ],
+  [
+    "Quantum Mechanics",
+    "How do you calculate the expectation value of an observable A in state ψ?",
+    "⟨A⟩=∫ψ* Â ψ dx",
+    "Use the operator between ψ* and ψ, integrating over the state domain."
+  ],
+  [
+    "Quantum Mechanics",
+    "If ψ is an eigenstate of Â with eigenvalue a, what is Âψ?",
+    "aψ",
+    "This is the defining eigenvalue equation."
+  ],
+  [
+    "Quantum Mechanics",
+    "What does a measurement of an observable return for an eigenstate?",
+    "Its eigenvalue",
+    "An eigenstate of the measured operator gives the corresponding eigenvalue with certainty."
+  ],
+  [
+    "Quantum Mechanics",
+    "For two operators, how is the commutator defined?",
+    "[A,B]=AB−BA",
+    "The order matters; generally AB and BA need not be equal."
+  ],
+  [
+    "Quantum Mechanics",
+    "What does ⟨x⟩ represent?",
+    "The expectation value (mean) of position",
+    "It is a probability-weighted average, not necessarily the position of a single measurement."
+  ],
+  [
+    "Quantum Mechanics",
+    "What is the normalization integral for a 1D state over its full domain?",
+    "∫ψ*(x)ψ(x) dx = 1",
+    "Equivalent to ∫|ψ(x)|²dx=1."
+  ],
+  [
+    "Thermodynamics",
+    "For quasistatic pressure-volume work, what integral did we use?",
+    "W=∫ P dV",
+    "The pressure is integrated along the process path in the P–V diagram."
+  ],
+  [
+    "Thermodynamics",
+    "With dW=P dV, is expansion work by the gas positive or negative?",
+    "Positive",
+    "During expansion dV>0, so work done by the system is positive in this convention."
+  ],
+  [
+    "Thermodynamics",
+    "In a P–V graph, what does the signed area under the process curve represent?",
+    "Work, ∫P dV",
+    "Area is positive for expansion and negative for compression under our convention."
+  ],
+  [
+    "Thermodynamics",
+    "For constant pressure from V₁ to V₂, what is the work?",
+    "P(V₂−V₁)",
+    "Take P outside the integral because it is constant."
+  ],
+  [
+    "Thermodynamics",
+    "Q32 · For the specific pressure–volume path we solved (not the constant-pressure case), what final expression did we obtain?",
+    "¼(V₂−V₁)(P₁+3P₂)",
+    "This is the path-specific Q32 result. Do not replace it with the separate constant-pressure formula P(V₂−V₁); use Q32’s given path and limits."
+  ],
+  [
+    "Thermodynamics",
+    "In Q32, what was the key calculation check?",
+    "Use the correct path expression and limits in ∫P dV",
+    "The mistake was in the integration/algebra step; the recovered answer was option (1)."
+  ],
+  [
+    "Quantum Mechanics",
+    "For a particle in a one-dimensional potential V(x), what is the position-space Hamiltonian?",
+    "Ĥ = −(ℏ²/2m)d²/dx² + V(x)",
+    "The kinetic-energy operator is a second derivative, and the potential acts by multiplication."
+  ],
+  [
+    "Quantum Mechanics",
+    "On a solution of the time-dependent Schrödinger equation, how is ĤΨ related to its time derivative?",
+    "ĤΨ = iℏ∂Ψ/∂t",
+    "This equality holds on Schrödinger solutions; it does not replace the spatial Hamiltonian on arbitrary functions."
+  ],
+  [
+    "Quantum Mechanics",
+    "Does the time-independent Schrödinger equation imply zero kinetic energy?",
+    "No",
+    "The energy eigenvalue includes kinetic and potential energy. Inside an infinite well with V=0, the energy is kinetic."
+  ],
+  [
+    "Quantum Mechanics",
+    "When applying p̂² to ψ(x), do you square ψ or apply the momentum operator twice?",
+    "Apply the momentum operator twice: p̂²ψ = −ℏ²d²ψ/dx²",
+    "Squaring a differential operator means composing it with itself, not squaring the wavefunction."
+  ]
 ]
