@@ -172,15 +172,43 @@ document.querySelectorAll(".navbtn").forEach(b=>b.onclick=()=>showPage(b.dataset
 function start(review=false){if(review){startMode("rescue");return}questMode="free";activeGroup=[];let list=allCards().filter(c=>selected==="All"||c[0]===selected);if(list.length)beginRound(shuffle(list).slice(0,5));else toast("No cards available.")}
 
 let mode="mcq",selectedBtn=null,attempted=false,attemptXPGiven=false,correctXPGiven=false,answerData=null;
-let soundOn=true,audioCtx=null;
-// Haptics: one clear, slightly stronger pulse per touch (avoids double vibration).
-function buzz(pattern=26){try{if(navigator.vibrate)navigator.vibrate(pattern)}catch(e){}}
+let soundOn=true,audioCtx=null,audioMaster=null,audioResume=null;
+try{soundOn=localStorage.getItem("pq_sound_enabled")!=="false"}catch{}
+function buzz(pattern=48){try{if(navigator.vibrate)navigator.vibrate(pattern)}catch{}}
+function unlockAudio(){
+ if(!soundOn)return Promise.resolve(false);
+ try{
+  const C=window.AudioContext||window.webkitAudioContext;
+  if(!C)return Promise.resolve(false);
+  if(!audioCtx||audioCtx.state==="closed"){
+   audioCtx=new C();
+   audioMaster=audioCtx.createGain();audioMaster.gain.value=.78;
+   const limiter=audioCtx.createDynamicsCompressor();limiter.threshold.value=-12;limiter.knee.value=16;limiter.ratio.value=5;limiter.attack.value=.003;limiter.release.value=.12;
+   audioMaster.connect(limiter);limiter.connect(audioCtx.destination);
+  }
+  if(audioCtx.state==="running")return Promise.resolve(true);
+  if(!audioResume){
+   audioResume=audioCtx.resume().then(()=>audioCtx.state==="running",()=>false).finally(()=>{audioResume=null});
+  }
+  return audioResume;
+ }catch{return Promise.resolve(false)}
+}
 document.addEventListener("pointerdown",e=>{
- if(e.target.closest("button,[role=button],.choice,.matchitem"))buzz(26)
+ if(e.target.closest("button,[role=button],.choice,.matchitem")&&!e.target.closest(":disabled")){buzz(48);unlockAudio()}
+},true);
+document.addEventListener("click",e=>{
+ const button=e.target.closest("button,[role=button]");if(!button||button.disabled||button.id==="soundToggle")return;
+ unlockAudio();
+ if(button.matches(".choice,.matchitem")||button.id==="next")return;
+ if(button.matches(".navbtn,.tile"))sfx("nav");
+ else if(button.matches(".modecard")||["again","review"].includes(button.id))sfx("start");
+ else if(button.id==="skip")sfx("pass");
+ else sfx("tap");
 },true);
 const celebrationSets=[["✨","💫","⭐","🩵"],["🌟","🎉","✨","🪄"],["🦉","💛","🌈","✨"],["💎","🫧","⭐","💙"],["🎊","🌼","✨","🪷"]];
 function celebrate(kind="correct"){
- buzz(kind==="quest"?[35,28,55,30,75]:[24,22,38]);
+ buzz(kind==="quest"?[65,45,85,45,135]:[45,30,80]);
+ if(kind==="quest")sfx("reward");
  const layer=document.createElement("div");layer.className="quest-celebrate";
  if(Math.random()>.35){let flash=document.createElement("div");flash.className="quest-flash";layer.appendChild(flash)}
  const set=celebrationSets[Math.floor(Math.random()*celebrationSets.length)];
@@ -195,17 +223,36 @@ function celebrate(kind="correct"){
  const card=$("quiz");if(card){card.style.animation="questGlow .7s ease-out";setTimeout(()=>card.style.animation="",720)}
 }
 
-function tone(freq,duration=0.09,type="sine",vol=.045){
+// Original synthesized chimes, scheduled together after the browser unlocks audio.
+const soundPatterns={
+ tap:[[650,0,.075,.18,"sine"]],
+ nav:[[520,0,.065,.16,"sine"],[690,.045,.09,.15,"sine"]],
+ start:[[523,0,.11,.19,"sine"],[659,.08,.13,.19,"sine"],[784,.16,.17,.21,"sine"]],
+ pass:[[440,0,.09,.14,"sine"],[370,.07,.10,.12,"sine"]],
+ right:[[659,0,.12,.23,"sine"],[880,.08,.14,.25,"sine"],[1047,.17,.20,.20,"sine"]],
+ wrong:[[330,0,.13,.18,"triangle"],[262,.11,.16,.14,"sine"]],
+ reward:[[523,0,.19,.23,"sine"],[659,.12,.19,.23,"sine"],[784,.24,.20,.25,"sine"],[1047,.39,.38,.23,"sine"],[659,.39,.38,.12,"sine"],[784,.39,.38,.12,"sine"],[1319,.59,.38,.12,"sine"]]
+};
+let lastSoundAt=0;
+function sfx(name){
  if(!soundOn)return;
- try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();
- let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.setValueAtTime(freq,audioCtx.currentTime);
- g.gain.setValueAtTime(vol,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);
- o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration)}catch(e){}
+ const requested=performance.now();
+ unlockAudio().then(ok=>{
+  if(!ok||!soundOn||!audioMaster||performance.now()-requested>1000)return;
+  if(["tap","nav"].includes(name)&&performance.now()-lastSoundAt<55)return;
+  lastSoundAt=performance.now();
+  const t=audioCtx.currentTime+.012;
+  for(const [freq,delay,duration,vol,type] of soundPatterns[name]||soundPatterns.tap){
+   const o=audioCtx.createOscillator(),g=audioCtx.createGain(),start=t+delay,end=start+duration;
+   o.type=type;o.frequency.setValueAtTime(freq,start);
+   g.gain.setValueAtTime(.0001,start);g.gain.exponentialRampToValueAtTime(vol,start+.012);g.gain.exponentialRampToValueAtTime(.0001,end);
+   o.connect(g);g.connect(audioMaster);o.start(start);o.stop(end+.01);o.onended=()=>{o.disconnect();g.disconnect()};
+  }
+ }).catch(()=>{});
 }
-function sfx(name){if(name==="tap")tone(540,.045,"sine",.025);if(name==="right"){tone(660,.09,"sine");setTimeout(()=>tone(880,.13,"sine"),75)}
- if(name==="wrong"){tone(220,.12,"triangle",.035);setTimeout(()=>tone(185,.1,"triangle",.025),90)}
- if(name==="reward"){[523,659,784,1046].forEach((n,i)=>setTimeout(()=>tone(n,.15,"sine",.035),i*85))}}
-$("soundToggle").onclick=()=>{soundOn=!soundOn;$("soundToggle").textContent=soundOn?"🔊":"🔇";if(soundOn)sfx("tap")};
+function syncSoundButton(){const b=$("soundToggle");b.textContent=soundOn?"🔊":"🔇";b.setAttribute("aria-label",soundOn?"Mute game sounds":"Enable game sounds");b.setAttribute("aria-pressed",String(soundOn))}
+syncSoundButton();
+$("soundToggle").onclick=()=>{soundOn=!soundOn;try{localStorage.setItem("pq_sound_enabled",String(soundOn))}catch{};syncSoundButton();if(audioMaster)audioMaster.gain.value=soundOn?.78:0;if(soundOn){sfx("start");unlockAudio().then(ok=>{if(!ok&&soundOn)toast("Sound unavailable in this browser. Check media volume.")})}};
 function render(){
  answered=false;selectedBtn=null;attempted=false;attemptXPGiven=false;correctXPGiven=false;
  let q=deck[idx];$("topic").textContent=q[0].toUpperCase()+" · "+({"daily":"TODAY’S QUEST","connections":"CONCEPT CONNECTIONS","rescue":"MEMORY RESCUE","free":"FREE PLAY"}[questMode]);
@@ -221,7 +268,7 @@ function render(){
   shuffle([...new Set([q[2],...opts])]).forEach((a,i)=>addChoice(a,"ABCD"[i],a));
  }else{
   mode="recall";$("modeHint").textContent="ACTIVE RECALL · Think of the answer before revealing";
-  const b=document.createElement("button");b.className="choice";b.textContent="Reveal answer";b.onclick=()=>{b.textContent=q[2];$("feedback").className="explain on";$("feedback").textContent=q[3];answered=true;$("next").disabled=false;$("next").textContent="Continue →";};$("answers").appendChild(b);
+  const b=document.createElement("button");b.className="choice";b.textContent="Reveal answer";b.onclick=()=>{if(answered)return;sfx("tap");b.textContent=q[2];$("feedback").className="explain on";$("feedback").textContent=q[3];answered=true;$("next").disabled=false;$("next").textContent="Continue →";};$("answers").appendChild(b);
  }
  $("skip").disabled=false;
 }
@@ -299,7 +346,7 @@ function choose(){
  }
  if(good){recordMemory(q);updateDailyAndSave()}else{recordMemory(q,true);["pq_xp_v2","pq_misses_v2"].forEach((k,i)=>localStorage.setItem(k,[xp,JSON.stringify(misses)][i]));stats()}
 }
-function next(){if(!answered){choose();return}idx++;if(idx>=deck.length){sfx("reward");finish()}else render()}
+function next(){if(!answered){choose();return}idx++;if(idx>=deck.length){finish()}else{sfx("nav");render()}}
 function finish(){celebrate("quest");$("quiz").style.display="none";$("done").style.display="block";let earned=roundXP;$("winemoji").textContent=hit===deck.length?"🏆":"🎊";$("winTitle").textContent=hit===deck.length?"Perfect little quest!":"Quest complete!";$("result").textContent=`${hit} correct out of ${deck.length}. You made progress without a marathon. Keep your brain snack short and sweet.`;$("reward").textContent=`✨ +${earned} XP · ${hit} wins`;$("review").style.display=misses.length?"block":"none";stats()}
 function toast(t){$("toast").textContent=t;$("toast").style.display="block";setTimeout(()=>{$("toast").style.display="none"},2200)}
 $("next").onclick=next;$("skip").onclick=()=>{idx++;if(idx>=deck.length)finish();else render()};$("again").onclick=()=>startMode(questMode);$("review").onclick=()=>start(true);
