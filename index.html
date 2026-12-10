@@ -69,7 +69,7 @@ details{background:var(--surface);border:1px solid var(--line);border-radius:17p
 <section class="subpage active" id="homePage">
 <div class="welcome"><div class="buddy" id="buddy">🦉</div><div class="speech" id="hello">A little physics, a little peace. Ready for today's tiny quest?</div></div>
 <div class="goal"><div class="goalrow"><span>☀ DAILY BRAIN SNACK</span><span id="goaltext">0 / 5 cards</span></div><div class="track"><div class="fill" id="goalbar"></div></div></div>
-<div class="subjectrow"><h2>Your learning path</h2><span style="font-size:11px;color:var(--muted)">one calm step at a time</span></div>
+<div class="goal"><div class="goalrow"><span>REVISION UPDATE</span><span id="catalogStatus">Offline catalog</span></div><p class="note" id="catalogCount"></p><button class="btn main" id="latestQuest" style="width:100%">Practice recent additions</button></div><div class="subjectrow"><h2>Your learning path</h2><span style="font-size:11px;color:var(--muted)">one calm step at a time</span></div>
 <div class="pathhead"><small>OUR STUDY JOURNEY · UNIT 1</small><h2>Physics we've learned together</h2></div><div class="path" id="path"></div>
 <div class="subjectrow"><h2>Choose a subject</h2><span style="font-size:11px;color:var(--muted)">coaching cards only</span></div><div class="tiles" id="tiles"></div>
 </section>
@@ -82,13 +82,16 @@ details{background:var(--surface);border:1px solid var(--line);border-radius:17p
 </main>
 <nav class="bottomnav"><button class="navbtn active" data-page="homePage">🏡<span>PATH</span></button><button class="navbtn" data-page="practicePage">✏️<span>PRACTICE</span></button><button class="navbtn" data-page="streakPage">🔥<span>STREAK</span></button><button class="navbtn" data-page="rewardsPage">🏆<span>REWARDS</span></button><button class="navbtn" data-page="morePage">•••<span>MORE</span></button></nav><div class="toast" id="toast"></div>
 <script>
-const base=[["Electrodynamics", "For a sufficiently smooth vector field, what is ∇·(∇×A)?", "Divergence of curl: ∇·(∇×A)=0", "The divergence of a curl is identically zero; this vector-calculus identity was part of our groundwork."], ["Electrodynamics", "For a sufficiently smooth scalar field, what is ∇×(∇φ)?", "Curl of gradient: ∇×(∇φ)=0", "The curl of a gradient vanishes; this is a vector-calculus identity used in field theory."], ["Electrodynamics", "In Gauss's law, how do you determine charge enclosed by a spherical Gaussian surface when ρ=ρ(r)?", "Q_enc=∫₀ʳ ρ(r′)4πr′²dr′", "Integrate the volume charge density over the volume inside the Gaussian radius; the spherical volume element is 4πr′²dr′."], ["Electrodynamics", "For the charged insulating sphere problem with radial density ρ(r)=ρ₀(1−ar/R), what is the essential first step?", "Integrate ρ(r′) over the enclosed spherical volume", "Use Q_enc(r)=4π∫₀ʳρ(r′)r′²dr′, then apply Gauss's law to obtain the field."], ["Quantum Mechanics", "For a wavefunction ψ(x), what quantity gives the probability density?", "|ψ(x)|²", "Born rule: probability density is the modulus squared, not ψ itself."], ["Quantum Mechanics", "What condition must a wavefunction satisfy to represent a normalized state?", "∫|ψ(x)|² dx = 1", "Normalization makes total probability over the domain equal to one."], ["Quantum Mechanics", "How do you calculate the expectation value of an observable A in state ψ?", "⟨A⟩=∫ψ* Â ψ dx", "Use the operator between ψ* and ψ, integrating over the state domain."], ["Quantum Mechanics", "If ψ is an eigenstate of Â with eigenvalue a, what is Âψ?", "aψ", "This is the defining eigenvalue equation."], ["Quantum Mechanics", "What does a measurement of an observable return for an eigenstate?", "Its eigenvalue", "An eigenstate of the measured operator gives the corresponding eigenvalue with certainty."], ["Quantum Mechanics", "For two operators, how is the commutator defined?", "[A,B]=AB−BA", "The order matters; generally AB and BA need not be equal."], ["Quantum Mechanics", "What does ⟨x⟩ represent?", "The expectation value (mean) of position", "It is a probability-weighted average, not necessarily the position of a single measurement."], ["Quantum Mechanics", "What is the normalization integral for a 1D state over its full domain?", "∫ψ*(x)ψ(x) dx = 1", "Equivalent to ∫|ψ(x)|²dx=1."], ["Thermodynamics", "For quasistatic pressure-volume work, what integral did we use?", "W=∫ P dV", "The pressure is integrated along the process path in the P–V diagram."], ["Thermodynamics", "With dW=P dV, is expansion work by the gas positive or negative?", "Positive", "During expansion dV>0, so work done by the system is positive in this convention."], ["Thermodynamics", "In a P–V graph, what does the signed area under the process curve represent?", "Work, ∫P dV", "Area is positive for expansion and negative for compression under our convention."], ["Thermodynamics", "For constant pressure from V₁ to V₂, what is the work?", "P(V₂−V₁)", "Take P outside the integral because it is constant."], ["Thermodynamics", "Q32 · For the specific pressure–volume path we solved (not the constant-pressure case), what final expression did we obtain?", "¼(V₂−V₁)(P₁+3P₂)", "This is the path-specific Q32 result. Do not replace it with the separate constant-pressure formula P(V₂−V₁); use Q32’s given path and limits."], ["Thermodynamics", "In Q32, what was the key calculation check?", "Use the correct path expression and limits in ∫P dV", "The mistake was in the integration/algebra step; the recovered answer was option (1)."]];
+const base=[["Electrodynamics","For a sufficiently smooth vector field, what is ∇·(∇×A)?","Divergence of curl: ∇·(∇×A)=0","The divergence of a curl is identically zero; this vector-calculus identity was part of our groundwork."],["Electrodynamics","For a sufficiently smooth scalar field, what is ∇×(∇φ)?","Curl of gradient: ∇×(∇φ)=0","The curl of a gradient vanishes; this is a vector-calculus identity used in field theory."],["Electrodynamics","In Gauss's law, how do you determine charge enclosed by a spherical Gaussian surface when ρ=ρ(r)?","Q_enc=∫₀ʳ ρ(r′)4πr′²dr′","Integrate the volume charge density over the volume inside the Gaussian radius; the spherical volume element is 4πr′²dr′."],["Electrodynamics","For the charged insulating sphere problem with radial density ρ(r)=ρ₀(1−ar/R), what is the essential first step?","Integrate ρ(r′) over the enclosed spherical volume","Use Q_enc(r)=4π∫₀ʳρ(r′)r′²dr′, then apply Gauss's law to obtain the field."],["Quantum Mechanics","For a wavefunction ψ(x), what quantity gives the probability density?","|ψ(x)|²","Born rule: probability density is the modulus squared, not ψ itself."],["Quantum Mechanics","What condition must a wavefunction satisfy to represent a normalized state?","∫|ψ(x)|² dx = 1","Normalization makes total probability over the domain equal to one."],["Quantum Mechanics","How do you calculate the expectation value of an observable A in state ψ?","⟨A⟩=∫ψ* Â ψ dx","Use the operator between ψ* and ψ, integrating over the state domain."],["Quantum Mechanics","If ψ is an eigenstate of Â with eigenvalue a, what is Âψ?","aψ","This is the defining eigenvalue equation."],["Quantum Mechanics","What does a measurement of an observable return for an eigenstate?","Its eigenvalue","An eigenstate of the measured operator gives the corresponding eigenvalue with certainty."],["Quantum Mechanics","For two operators, how is the commutator defined?","[A,B]=AB−BA","The order matters; generally AB and BA need not be equal."],["Quantum Mechanics","What does ⟨x⟩ represent?","The expectation value (mean) of position","It is a probability-weighted average, not necessarily the position of a single measurement."],["Thermodynamics","For quasistatic pressure-volume work, what integral did we use?","W=∫ P dV","The pressure is integrated along the process path in the P–V diagram."],["Thermodynamics","With dW=P dV, is expansion work by the gas positive or negative?","Positive","During expansion dV>0, so work done by the system is positive in this convention."],["Thermodynamics","For constant pressure from V₁ to V₂, what is the work?","P(V₂−V₁)","Take P outside the integral because it is constant."],["Thermodynamics","A gas expands from V₁ to V₂ along a path whose mean pressure over volume is (P₁+3P₂)/4. What is the work done by the gas?","¼(V₂−V₁)(P₁+3P₂)","W=∫P dV = mean pressure × (V₂−V₁). This preserves the path-specific result; it is not the original PYQ wording."],["Quantum Mechanics","For a particle in a one-dimensional potential V(x), what is the position-space Hamiltonian?","Ĥ = −(ℏ²/2m)d²/dx² + V(x)","The kinetic-energy operator is a second derivative, and the potential acts by multiplication."],["Quantum Mechanics","On a solution of the time-dependent Schrödinger equation, how is ĤΨ related to its time derivative?","ĤΨ = iℏ∂Ψ/∂t","This equality holds on Schrödinger solutions; it does not replace the spatial Hamiltonian on arbitrary functions."],["Quantum Mechanics","Does the time-independent Schrödinger equation imply zero kinetic energy?","No","The energy eigenvalue includes kinetic and potential energy. Inside an infinite well with V=0, the energy is kinetic."],["Quantum Mechanics","When applying p̂² to ψ(x), do you square ψ or apply the momentum operator twice?","Apply the momentum operator twice: p̂²ψ = −ℏ²d²ψ/dx²","Squaring a differential operator means composing it with itself, not squaring the wavefunction."],["Thermodynamics","Two ideal gases containing N₁ and N₂ particles occupy volumes V₁ and V₂. After removal of the partition, the common temperature is T and total volume is fixed. What is the final pressure?","(N₁+N₂)k_B T/(V₁+V₂)","Apply the ideal-gas equation to the combined particle number and total volume at the final temperature."],["Quantum Mechanics","For two orthonormal states uₘ and uₙ, what is their inner product?","δₘₙ","The overlap is one for equal indices and zero otherwise."],["Quantum Mechanics","If ψ=Σ cₙuₙ in an orthonormal basis, how do you extract cₘ?","⟨uₘ|ψ⟩","Project onto uₘ; orthonormality eliminates the other terms."],["Electrodynamics","In spherical coordinates, what is ∂r̂/∂θ?","θ̂","At fixed φ, increasing polar angle rotates r̂ toward θ̂."],["Electrodynamics","In spherical coordinates, what is ∂θ̂/∂θ?","−r̂","Differentiating the polar unit vector at fixed φ gives the negative radial unit vector."],["Electrodynamics","In spherical coordinates, what is ∂θ̂/∂φ?","cosθ φ̂","Differentiate the Cartesian components at fixed θ."],["Electrodynamics","At fixed r and θ, what is the arc length element for an azimuthal change dφ?","r sinθ dφ","The circle traced by changing φ has radius r sinθ."],["Electrodynamics","What is the distance element at fixed r and φ for a polar change dθ?","r dθ","The polar motion follows a circle of radius r."],["Electrodynamics","What is the vorticity of a velocity field v?","∇×v","Vorticity measures local rotation; it vanishes for an irrotational flow."],["Electrodynamics","What is ∇·(r̂/r²) in the distributional sense in three dimensions?","4πδ³(r)","It vanishes away from the origin; the flux through a sphere enclosing the origin is 4π."]];
 const emojis=["🪐","⚡","🌡️","🧠","🧲","🌌","🔬","🚀","📐","🧪"];
 let custom=[];try{custom=JSON.parse(localStorage.getItem("pq_custom_v2")||"[]")}catch(e){}
 let xp=+(localStorage.getItem("pq_xp_v2")||0),streak=+(localStorage.getItem("pq_streak_v2")||0),best=+(localStorage.getItem("pq_best_v2")||0),mastered=+(localStorage.getItem("pq_mastered_v2")||0),lastDay=localStorage.getItem("pq_day_v2")||"",daily=+(localStorage.getItem("pq_daily_v2")||0),misses=JSON.parse(localStorage.getItem("pq_misses_v2")||"[]");
 let deck=[],idx=0,hit=0,roundXP=0,answered=false,selected="All",isReview=false;
 const $=x=>document.getElementById(x);
-const catalogKey = "pq_online_catalog_v1";
+const catalogKey = "pq_online_catalog_v2";
+const distractors = {"For a sufficiently smooth vector field, what is ∇·(∇×A)?":["∇²A","∇·A","∇×A"],"For a sufficiently smooth scalar field, what is ∇×(∇φ)?":["∇²φ","∇φ","φ"],"In Gauss's law, how do you determine charge enclosed by a spherical Gaussian surface when ρ=ρ(r)?":["∫₀ʳρ(r′)dr′","4πr²ρ(r)","4π∫₀ʳρ(r′)r′dr′"],"For the charged insulating sphere problem with radial density ρ(r)=ρ₀(1−ar/R), what is the essential first step?":["Use only ρ(r) at the surface","Assume the charge density is uniform","Integrate ρ(r′) over radial distance only"],"For a wavefunction ψ(x), what quantity gives the probability density?":["ψ(x)","|ψ(x)|","ψ(x)+ψ*(x)"],"What condition must a wavefunction satisfy to represent a normalized state?":["∫ψ dx = 1","∫|ψ|² dx = 0","∫|ψ| dx = 1"],"How do you calculate the expectation value of an observable A in state ψ?":["∫Âψ dx","∫ψ*ψ dx","∫ψ Âψ dx (without conjugation)"],"If ψ is an eigenstate of Â with eigenvalue a, what is Âψ?":["a","a²ψ","ψ/a"],"What does a measurement of an observable return for an eigenstate?":["Any eigenvalue with equal probability","The square of its eigenvalue","Always zero"],"For two operators, how is the commutator defined?":["AB+BA","BA−AB","AB"],"What does ⟨x⟩ represent?":["Most probable position","Position uncertainty","Position eigenvalue of every measurement"],"For quasistatic pressure-volume work, what integral did we use?":["W=∫V dP","W=PV for every path","W=∫P² dV"],"With dW=P dV, is expansion work by the gas positive or negative?":["Negative","Zero","Depends on the rate of expansion"],"For constant pressure from V₁ to V₂, what is the work?":["V₂−V₁","V₂P₂−V₁P₁","P(V₁−V₂)"],"A gas expands from V₁ to V₂ along a path whose mean pressure over volume is (P₁+3P₂)/4. What is the work done by the gas?":["½(V₂−V₁)(P₁+P₂)","¼(V₂−V₁)(3P₁+P₂)","(V₂−V₁)(P₁+3P₂)"],"For a particle in a one-dimensional potential V(x), what is the position-space Hamiltonian?":["−iℏ d/dx + V(x)","+(ℏ²/2m)d²/dx² + V(x)","−(ℏ²/2m)d²/dx² − V(x)"],"On a solution of the time-dependent Schrödinger equation, how is ĤΨ related to its time derivative?":["ĤΨ = −iℏ∂Ψ/∂t","ĤΨ = iℏ∂²Ψ/∂t²","ĤΨ = ℏ∂Ψ/∂t"],"Does the time-independent Schrödinger equation imply zero kinetic energy?":["Yes"],"When applying p̂² to ψ(x), do you square ψ or apply the momentum operator twice?":["Square ψ then differentiate","−ℏ²(dψ/dx)²","−iℏ d²ψ/dx²"],"Two ideal gases containing N₁ and N₂ particles occupy volumes V₁ and V₂. After removal of the partition, the common temperature is T and total volume is fixed. What is the final pressure?":["(N₁+N₂)k_B T/(V₁−V₂)","(N₁−N₂)k_B T/(V₁+V₂)","(N₁/V₁+N₂/V₂)k_B T"],"For two orthonormal states uₘ and uₙ, what is their inner product?":["1 for every pair","0 for every pair","δₘₙ+1"],"If ψ=Σ cₙuₙ in an orthonormal basis, how do you extract cₘ?":["⟨ψ|uₘ⟩","⟨uₘ|uₘ⟩","Σ cₙ"],"In spherical coordinates, what is ∂r̂/∂θ?":["−θ̂","φ̂","r̂"],"In spherical coordinates, what is ∂θ̂/∂θ?":["r̂","−φ̂","θ̂"],"In spherical coordinates, what is ∂θ̂/∂φ?":["sinθ φ̂","−cosθ φ̂","cosθ r̂"],"At fixed r and θ, what is the arc length element for an azimuthal change dφ?":["r dφ","r cosθ dφ","r sinφ dφ"],"What is the distance element at fixed r and φ for a polar change dθ?":["r sinθ dθ","r cosθ dθ","dθ/r"],"What is the vorticity of a velocity field v?":["∇·v","∇²v","∇(v²)"],"What is ∇·(r̂/r²) in the distributional sense in three dimensions?":["0 everywhere","δ³(r)","4π/r²"]};
+const revisedKeys = new Set(["Two ideal gases containing N₁ and N₂ particles occupy volumes V₁ and V₂. After removal of the partition, the common temperature is T and total volume is fixed. What is the final pressure?","For two orthonormal states uₘ and uₙ, what is their inner product?","If ψ=Σ cₙuₙ in an orthonormal basis, how do you extract cₘ?","In spherical coordinates, what is ∂r̂/∂θ?","In spherical coordinates, what is ∂θ̂/∂θ?","In spherical coordinates, what is ∂θ̂/∂φ?","At fixed r and θ, what is the arc length element for an azimuthal change dφ?","What is the distance element at fixed r and φ for a polar change dθ?","What is the vorticity of a velocity field v?","What is ∇·(r̂/r²) in the distributional sense in three dimensions?"]);
+let latestRound=false;
 let catalog = base;
 try {
  const cached = JSON.parse(localStorage.getItem(catalogKey));
@@ -117,6 +120,7 @@ function allCards() {
  for (const card of uniqueCards(custom)) cards.set(questionKey(card), card);
  return [...cards.values()];
 }
+function showCatalogStatus(online=false){ $("catalogStatus").textContent=online?"Online verified":"Local catalog"; $("catalogCount").textContent=catalog.length+" study cards · "+catalog.filter(c=>revisedKeys.has(c[1])).length+" recent additions"; }
 async function syncCatalog() {
  let online;
  try {
@@ -128,6 +132,9 @@ async function syncCatalog() {
  }
  if (!validCatalog(online)) return;
  catalog = uniqueCards(online);
+ const liveMap=new Map(catalog.map(c=>[questionKey(c),c]));
+ misses=misses.map(c=>liveMap.get(questionKey(c))).filter(Boolean);
+ showCatalogStatus(true);
  try {
   localStorage.setItem(catalogKey, JSON.stringify(catalog));
  } catch {}
@@ -145,7 +152,7 @@ function shuffle(a){
 function stats(){ $("xp").textContent=xp;$("streak").textContent=streak;$("best").textContent=best;$("mastered").textContent=mastered;$("goaltext").textContent=Math.min(daily,5)+" / 5 cards";$("goalbar").style.width=Math.min(daily/5*100,100)+"%";$("hello").textContent=daily>=5?"Daily quest complete! Take a peaceful break.":"A little physics, a little peace. Ready for today's tiny quest?";$("buddy").textContent=daily>=5?"🦉✨":"🦉";$("streakBig").textContent=streak;$("streakbar").style.width=Math.min(daily/5*100,100)+"%";$("streaknote").textContent="Today's progress: "+Math.min(daily,5)+" of 5 cards.";$("xpBig").textContent=xp}
 function showPage(id){if(id==="practicePage"&&!deck.length)start();document.querySelectorAll(".subpage").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.page===id))}
 document.querySelectorAll(".navbtn").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
-function start(review=false){isReview=review;let list=review?uniqueCards(misses):allCards().filter(c=>selected==="All"||c[0]===selected);if(!list.length){toast("This world is waiting for its first lesson card.");return}deck=shuffle([...list]).slice(0,5);idx=0;hit=0;roundXP=0;$("quiz").style.display="block";$("done").style.display="none";render()}
+function start(review=false,recent=false){isReview=review;latestRound=recent;let list=review?uniqueCards(misses):recent?catalog.filter(c=>revisedKeys.has(c[1])):allCards().filter(c=>selected==="All"||c[0]===selected);if(!list.length){toast("This world is waiting for its first lesson card.");return}deck=recent?[...list]:shuffle([...list]).slice(0,5);idx=0;hit=0;roundXP=0;$("quiz").style.display="block";$("done").style.display="none";render()}
 
 let mode="mcq",selectedBtn=null,attempted=false,attemptXPGiven=false,correctXPGiven=false,answerData=null;
 let soundOn=true,audioCtx=null;
@@ -188,26 +195,16 @@ function render(){
  $("count").textContent=`${idx+1} / ${deck.length}`;$("question").textContent=q[1];
  $("feedback").className="explain";$("feedback").textContent="";$("next").disabled=true;$("next").textContent="Check it!";
  $("answers").innerHTML="";
- let cardIndex=idx%4;
- // Four gentle activity styles, all derived directly from the saved study cards.
- if(cardIndex===1){mode="tf";$("modeHint").textContent="TRUE OR FALSE · Tap one, then check";
- let same=allCards().filter(c=>c[0]===q[0]&&c[2]!==q[2]);let isTrue=Math.random()<.5;
- let claim=isTrue?q[2]:((same.length?same[Math.floor(Math.random()*same.length)][2]:"Not enough information"));
- answerData={correct:isTrue?"TRUE":"FALSE",statement:claim};
- $("question").textContent="True or false?\n"+q[1].replace(/\?$/,"")+" → "+claim;
- ["TRUE","FALSE"].forEach((a,i)=>addChoice(a,""+(i+1),a));
- }else if(cardIndex===2){mode="match";$("modeHint").textContent="MATCH THE IDEA · Choose the answer that belongs";
- $("question").textContent="Find the matching answer:\n"+q[1];
- renderMatch(q);
- }else if(cardIndex===3){mode="recall";$("modeHint").textContent="QUICK RECALL · Pick the idea you remember";
- $("question").textContent="Which idea completes this recall?\n"+q[1];
- let pool=allCards().filter(c=>c[0]===q[0]&&c[2]!==q[2]).map(c=>c[2]);
- let opts=shuffle([...new Set([q[2],...shuffle(pool).slice(0,3)])]);
- opts.forEach((a,i)=>addChoice(a,""+("ABCD"[i]),a));
- }else{mode="mcq";$("modeHint").textContent="MULTIPLE CHOICE · Choose, then check";
- let pool=allCards().filter(c=>c[0]===q[0]&&c[2]!==q[2]).map(c=>c[2]);
- let opts=shuffle([...new Set([q[2],...shuffle(pool).slice(0,3)])]);
- opts.forEach((a,i)=>addChoice(a,""+("ABCD"[i]),a));
+ const opts=distractors[q[1]];
+ const canMatch=allCards().filter(c=>c[0]===q[0]&&c[2]!==q[2]).length>=2;
+ if(!latestRound && idx%4===2 && canMatch){
+  mode="match";$("modeHint").textContent="MATCH · Connect each question to its answer";$("question").textContent="Match the physics concepts";renderMatch(q);
+ }else if(opts && opts.length){
+  mode="mcq";$("modeHint").textContent="MULTIPLE CHOICE · Choose, then check";
+  shuffle([...new Set([q[2],...opts])]).forEach((a,i)=>addChoice(a,"ABCD"[i],a));
+ }else{
+  mode="recall";$("modeHint").textContent="ACTIVE RECALL · Think of the answer before revealing";
+  const b=document.createElement("button");b.className="choice";b.textContent="Reveal answer";b.onclick=()=>{b.textContent=q[2];$("feedback").className="explain on";$("feedback").textContent=q[3];answered=true;$("next").disabled=false;$("next").textContent="Continue →";};$("answers").appendChild(b);
  }
  $("skip").disabled=false;
 }
@@ -217,7 +214,7 @@ function renderMatch(q){
  // Matching uses unique answer labels. Identical answers (e.g. two different
  // identities that both equal 0) would otherwise create an ambiguous board.
  const norm=value=>String(value).replace(/\s+/g," ").trim().toLocaleLowerCase();
- const candidates=allCards().filter(c=>questionKey(c)!==questionKey(q));
+ const candidates=allCards().filter(c=>c[0]===q[0]&&questionKey(c)!==questionKey(q)&&norm(c[2])!==norm(q[2]));
  const uniqueByAnswer=new Map();
  for(const c of shuffle(candidates)){
   const key=norm(c[2]);
@@ -242,7 +239,7 @@ function matchTap(btn){
  if(good){
   btn.classList.add("paired");matchLeft.classList.add("paired");matchLeft.classList.remove("active");matchLeft=null;matchDone++;sfx("right");celebrate("correct");
   if(matchDone===matchPairs.length){
-   answered=true;hit++;xp+=12;mastered++;misses=misses.filter(m=>questionKey(m)!==questionKey(deck[idx]));
+   answered=true;hit++;xp+=12;roundXP+=12;mastered++;misses=misses.filter(m=>questionKey(m)!==questionKey(deck[idx]));
    let f=$("feedback");f.className="explain on";f.innerHTML="<strong>🧩 Perfect connections! +12 XP</strong>Three ideas, gently connected. That's active recall.";
    updateDailyAndSave();$("next").disabled=false;$("next").textContent=idx===deck.length-1?"Collect rewards!":"Continue →";
   }
@@ -309,7 +306,8 @@ $("save").onclick=()=>{
   (skipped ? ` Skipped ${skipped} duplicate question(s).` : "");
 };
 $("export").onclick=()=>{let blob=new Blob([JSON.stringify(custom,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="physics-quest-cards.json";a.click();URL.revokeObjectURL(url)};
-syncSubjects();stats();showPage("homePage");
+$("latestQuest").onclick=()=>{start(false,true);showPage("practicePage")};
+showCatalogStatus();syncSubjects();stats();showPage("homePage");
 syncCatalog();
 </script>
 <script>
