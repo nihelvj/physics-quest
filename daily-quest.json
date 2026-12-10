@@ -1,6 +1,31 @@
 {
   "version": 1,
-  "studyDate": null,
-  "groups": [],
-  "distractors": {}
+  "studyDate": "2026-12-09",
+  "groups": [
+    {
+      "title": "Ideal gas equilibrium",
+      "questions": [
+        "Two ideal gases with N₁ and N₂ particles occupy volumes V₁ and V₂. The partition is removed in a rigid container. At final common temperature T, what is the pressure?",
+        "Two ideal gases at the same T and pressure P occupy separate parts of a rigid container. After removing the partition and keeping T fixed, what is the final pressure?",
+        "Two equal-volume compartments contain ideal gases at the same T with pressures P and 3P. After mixing at that temperature, what is the final pressure?"
+      ]
+    }
+  ],
+  "distractors": {
+    "Two ideal gases with N₁ and N₂ particles occupy volumes V₁ and V₂. The partition is removed in a rigid container. At final common temperature T, what is the pressure?": [
+      "(N₁+N₂)k_B T/(V₁−V₂)",
+      "(N₁−N₂)k_B T/(V₁+V₂)",
+      "(N₁/V₁+N₂/V₂)k_B T"
+    ],
+    "Two ideal gases at the same T and pressure P occupy separate parts of a rigid container. After removing the partition and keeping T fixed, what is the final pressure?": [
+      "2P",
+      "P/2",
+      "Zero"
+    ],
+    "Two equal-volume compartments contain ideal gases at the same T with pressures P and 3P. After mixing at that temperature, what is the final pressure?": [
+      "4P",
+      "3P",
+      "P"
+    ]
+  }
 }
