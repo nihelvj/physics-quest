@@ -66,12 +66,6 @@
     "It is a probability-weighted average, not necessarily the position of a single measurement."
   ],
   [
-    "Quantum Mechanics",
-    "What is the normalization integral for a 1D state over its full domain?",
-    "∫ψ*(x)ψ(x) dx = 1",
-    "Equivalent to ∫|ψ(x)|²dx=1."
-  ],
-  [
     "Thermodynamics",
     "For quasistatic pressure-volume work, what integral did we use?",
     "W=∫ P dV",
@@ -85,27 +79,15 @@
   ],
   [
     "Thermodynamics",
-    "In a P–V graph, what does the signed area under the process curve represent?",
-    "Work, ∫P dV",
-    "Area is positive for expansion and negative for compression under our convention."
-  ],
-  [
-    "Thermodynamics",
     "For constant pressure from V₁ to V₂, what is the work?",
     "P(V₂−V₁)",
     "Take P outside the integral because it is constant."
   ],
   [
     "Thermodynamics",
-    "Q32 · For the specific pressure–volume path we solved (not the constant-pressure case), what final expression did we obtain?",
+    "A gas expands from V₁ to V₂ along a path whose mean pressure over volume is (P₁+3P₂)/4. What is the work done by the gas?",
     "¼(V₂−V₁)(P₁+3P₂)",
-    "This is the path-specific Q32 result. Do not replace it with the separate constant-pressure formula P(V₂−V₁); use Q32’s given path and limits."
-  ],
-  [
-    "Thermodynamics",
-    "In Q32, what was the key calculation check?",
-    "Use the correct path expression and limits in ∫P dV",
-    "The mistake was in the integration/algebra step; the recovered answer was option (1)."
+    "W=∫P dV = mean pressure × (V₂−V₁). This preserves the path-specific result; it is not the original PYQ wording."
   ],
   [
     "Quantum Mechanics",
@@ -130,5 +112,65 @@
     "When applying p̂² to ψ(x), do you square ψ or apply the momentum operator twice?",
     "Apply the momentum operator twice: p̂²ψ = −ℏ²d²ψ/dx²",
     "Squaring a differential operator means composing it with itself, not squaring the wavefunction."
+  ],
+  [
+    "Thermodynamics",
+    "Two ideal gases containing N₁ and N₂ particles occupy volumes V₁ and V₂. After removal of the partition, the common temperature is T and total volume is fixed. What is the final pressure?",
+    "(N₁+N₂)k_B T/(V₁+V₂)",
+    "Apply the ideal-gas equation to the combined particle number and total volume at the final temperature."
+  ],
+  [
+    "Quantum Mechanics",
+    "For two orthonormal states uₘ and uₙ, what is their inner product?",
+    "δₘₙ",
+    "The overlap is one for equal indices and zero otherwise."
+  ],
+  [
+    "Quantum Mechanics",
+    "If ψ=Σ cₙuₙ in an orthonormal basis, how do you extract cₘ?",
+    "⟨uₘ|ψ⟩",
+    "Project onto uₘ; orthonormality eliminates the other terms."
+  ],
+  [
+    "Electrodynamics",
+    "In spherical coordinates, what is ∂r̂/∂θ?",
+    "θ̂",
+    "At fixed φ, increasing polar angle rotates r̂ toward θ̂."
+  ],
+  [
+    "Electrodynamics",
+    "In spherical coordinates, what is ∂θ̂/∂θ?",
+    "−r̂",
+    "Differentiating the polar unit vector at fixed φ gives the negative radial unit vector."
+  ],
+  [
+    "Electrodynamics",
+    "In spherical coordinates, what is ∂θ̂/∂φ?",
+    "cosθ φ̂",
+    "Differentiate the Cartesian components at fixed θ."
+  ],
+  [
+    "Electrodynamics",
+    "At fixed r and θ, what is the arc length element for an azimuthal change dφ?",
+    "r sinθ dφ",
+    "The circle traced by changing φ has radius r sinθ."
+  ],
+  [
+    "Electrodynamics",
+    "What is the distance element at fixed r and φ for a polar change dθ?",
+    "r dθ",
+    "The polar motion follows a circle of radius r."
+  ],
+  [
+    "Electrodynamics",
+    "What is the vorticity of a velocity field v?",
+    "∇×v",
+    "Vorticity measures local rotation; it vanishes for an irrotational flow."
+  ],
+  [
+    "Electrodynamics",
+    "What is ∇·(r̂/r²) in the distributional sense in three dimensions?",
+    "4πδ³(r)",
+    "It vanishes away from the origin; the flux through a sphere enclosing the origin is 4π."
   ]
 ]
