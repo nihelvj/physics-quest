@@ -12,12 +12,11 @@
       ]
     },
     {
-      "title": "Bias, scatter and averaging",
+      "title": "Data patterns and model fitting",
       "questions": [
-        "A scale gives tightly clustered readings 0.5 g above the known mass. Which error dominates?",
-        "Two sets of readings have equal means, but one has a wider scatter. Which has larger random uncertainty?",
-        "Averaging 16 instead of 4 independent readings changes the standard error by which factor?",
-        "Does averaging repeated readings automatically remove a fixed calibration offset?"
+        "When x triples, y increases 27-fold. For y ∝ xⁿ, what is n?",
+        "Eight data points are fitted by y = ax² + bx + c. What are the degrees of freedom?",
+        "Six data points are fitted by y=ax+b, with minimized χ²=8. What is reduced χ²?"
       ]
     }
   ],
@@ -149,6 +148,11 @@
       "|A||L|",
       "−|A||L|",
       "Depends on orbital phase"
+    ],
+    "Six data points are fitted by y=ax+b, with minimized χ²=8. What is reduced χ²?": [
+      "1.33",
+      "4",
+      "8"
     ]
   }
 }
