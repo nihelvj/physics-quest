@@ -190,5 +190,143 @@
     "A rigid container holds a fixed number of ideal-gas particles. If the absolute equilibrium temperature doubles, what happens to pressure?",
     "It doubles.",
     "At fixed N and V, PV=Nk_BT gives P proportional to T."
+  ],
+  [
+    "Experimental Physics",
+    "A scale gives tightly clustered readings 0.5 g above the known mass. Which error dominates?",
+    "Systematic error",
+    "A consistent offset is bias; the small scatter indicates good precision."
+  ],
+  [
+    "Experimental Physics",
+    "Two sets of readings have equal means, but one has a wider scatter. Which has larger random uncertainty?",
+    "The wider set",
+    "Random uncertainty is spread about the mean, not distance of the mean from the true value."
+  ],
+  [
+    "Experimental Physics",
+    "Averaging 16 instead of 4 independent readings changes the standard error by which factor?",
+    "1/2",
+    "The standard error is σ/√N, so quadrupling N halves it."
+  ],
+  [
+    "Experimental Physics",
+    "Does averaging repeated readings automatically remove a fixed calibration offset?",
+    "No",
+    "Averaging reduces independent random fluctuations, not a fixed bias."
+  ],
+  [
+    "Experimental Physics",
+    "If y = x⁻³ and x has a 2% small uncertainty, what is the percentage uncertainty in y?",
+    "6%",
+    "Use the magnitude of the exponent: 3 × 2%."
+  ],
+  [
+    "Experimental Physics",
+    "Two independent readings with uncertainties 3 and 4 units are subtracted. What is the uncertainty of their difference?",
+    "5 units",
+    "Independent random uncertainties add in quadrature: √(3²+4²)."
+  ],
+  [
+    "Experimental Physics",
+    "When x triples, y increases 27-fold. For y ∝ xⁿ, what is n?",
+    "3",
+    "3ⁿ = 27, so n = 3."
+  ],
+  [
+    "Experimental Physics",
+    "Eight data points are fitted by y = ax² + bx + c. What are the degrees of freedom?",
+    "5",
+    "There are three fitted parameters: N−p = 8−3."
+  ],
+  [
+    "Electronics",
+    "For a truth-table row A=1, B=0, C=1, which minterm is 1?",
+    "AB̅C",
+    "Complement variables that equal 0; AND all three literals."
+  ],
+  [
+    "Electronics",
+    "Simplify AB̅ + AB in Boolean algebra.",
+    "A",
+    "Factor A and use B̅+B=1."
+  ],
+  [
+    "Electronics",
+    "Simplify B + B̅C.",
+    "B+C",
+    "Use the absorption identity X+X̅Y=X+Y."
+  ],
+  [
+    "Electronics",
+    "An ADC represents 0 to 3.5 V in 0.5 V steps with bits ABC, A most significant. Which expression is HIGH strictly above 2 V?",
+    "A(B+C)",
+    "Only binary 101, 110 and 111 qualify; 100 represents exactly 2 V."
+  ],
+  [
+    "Electronics",
+    "How many 2-input NAND gates implement OR using NAND gates only?",
+    "3",
+    "Use two NAND gates as inverters, then NAND the inverted inputs."
+  ],
+  [
+    "Electronics",
+    "A 4-bit ideal ADC has how many digital output levels?",
+    "16",
+    "An n-bit converter has 2ⁿ possible codes."
+  ],
+  [
+    "Mathematical Physics",
+    "The Laurent expansion near z=0 is 7/z⁴−6/z+8. What is the residue?",
+    "−6",
+    "The residue is the coefficient of z⁻¹, not the constant or leading term."
+  ],
+  [
+    "Mathematical Physics",
+    "At z=0, how is sin(z)/z classified as written?",
+    "Removable singularity",
+    "Its limit is 1 and it can be defined at zero to be analytic."
+  ],
+  [
+    "Mathematical Physics",
+    "What are the pole orders of 1/(z²+9) at z=±3i?",
+    "Both simple",
+    "Factor the denominator as (z−3i)(z+3i); each root has multiplicity one."
+  ],
+  [
+    "Mathematical Physics",
+    "A clockwise contour encloses only a pole whose residue is 2. What is the integral?",
+    "−4πi",
+    "Clockwise orientation gives −2πi times the enclosed residue."
+  ],
+  [
+    "Mathematical Physics",
+    "If f=u+iv is analytic, what is ∂u/∂y equal to?",
+    "−∂v/∂x",
+    "The second Cauchy–Riemann relation carries the minus sign."
+  ],
+  [
+    "Classical Mechanics",
+    "For a nonradial orbit under a central force, in what direction does angular momentum point?",
+    "Perpendicular to the orbital plane",
+    "L = r × p; both position and momentum lie in the plane."
+  ],
+  [
+    "Classical Mechanics",
+    "What is the torque about the force centre for a central force?",
+    "0",
+    "A central force is parallel or antiparallel to r, so r × F = 0."
+  ],
+  [
+    "Classical Mechanics",
+    "For an attractive inverse-square orbit, where does the nonzero Runge–Lenz vector point?",
+    "Toward perihelion",
+    "It lies in the orbital plane and points toward closest approach."
+  ],
+  [
+    "Classical Mechanics",
+    "What is A · L for the Runge–Lenz vector A and angular momentum L?",
+    "0",
+    "A lies in the orbital plane, while L is perpendicular to it."
   ]
 ]
