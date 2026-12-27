@@ -1,13 +1,23 @@
 {
   "version": 1,
-  "studyDate": "2026-12-09",
+  "studyDate": "2026-12-27",
   "groups": [
     {
-      "title": "Ideal gas equilibrium",
+      "title": "Boolean shortcuts and ADC logic",
       "questions": [
-        "Two ideal gases with N₁ and N₂ particles occupy volumes V₁ and V₂. The partition is removed in a rigid container. At final common temperature T, what is the pressure?",
-        "Two ideal gases at the same T and pressure P occupy separate parts of a rigid container. After removing the partition and keeping T fixed, what is the final pressure?",
-        "Two equal-volume compartments contain ideal gases at the same T with pressures P and 3P. After mixing at that temperature, what is the final pressure?"
+        "For a truth-table row A=1, B=0, C=1, which minterm is 1?",
+        "Simplify AB̅ + AB in Boolean algebra.",
+        "Simplify B + B̅C.",
+        "An ADC represents 0 to 3.5 V in 0.5 V steps with bits ABC, A most significant. Which expression is HIGH strictly above 2 V?"
+      ]
+    },
+    {
+      "title": "Bias, scatter and averaging",
+      "questions": [
+        "A scale gives tightly clustered readings 0.5 g above the known mass. Which error dominates?",
+        "Two sets of readings have equal means, but one has a wider scatter. Which has larger random uncertainty?",
+        "Averaging 16 instead of 4 independent readings changes the standard error by which factor?",
+        "Does averaging repeated readings automatically remove a fixed calibration offset?"
       ]
     }
   ],
@@ -26,6 +36,119 @@
       "4P",
       "3P",
       "P"
+    ],
+    "A scale gives tightly clustered readings 0.5 g above the known mass. Which error dominates?": [
+      "Random error",
+      "Rounding error only",
+      "No error"
+    ],
+    "Two sets of readings have equal means, but one has a wider scatter. Which has larger random uncertainty?": [
+      "The narrower set",
+      "Both necessarily equal",
+      "Cannot differ if means agree"
+    ],
+    "Averaging 16 instead of 4 independent readings changes the standard error by which factor?": [
+      "1/4",
+      "2",
+      "4"
+    ],
+    "Does averaging repeated readings automatically remove a fixed calibration offset?": [
+      "Yes"
+    ],
+    "If y = x⁻³ and x has a 2% small uncertainty, what is the percentage uncertainty in y?": [
+      "−6%",
+      "2%",
+      "0.67%"
+    ],
+    "Two independent readings with uncertainties 3 and 4 units are subtracted. What is the uncertainty of their difference?": [
+      "1 unit",
+      "7 units",
+      "12 units"
+    ],
+    "When x triples, y increases 27-fold. For y ∝ xⁿ, what is n?": [
+      "2",
+      "9",
+      "27"
+    ],
+    "Eight data points are fitted by y = ax² + bx + c. What are the degrees of freedom?": [
+      "8",
+      "6",
+      "3"
+    ],
+    "For a truth-table row A=1, B=0, C=1, which minterm is 1?": [
+      "ABC",
+      "A̅BC",
+      "AB̅C̅"
+    ],
+    "Simplify AB̅ + AB in Boolean algebra.": [
+      "B",
+      "AB",
+      "A+B"
+    ],
+    "Simplify B + B̅C.": [
+      "BC",
+      "B̅+C",
+      "B"
+    ],
+    "An ADC represents 0 to 3.5 V in 0.5 V steps with bits ABC, A most significant. Which expression is HIGH strictly above 2 V?": [
+      "A",
+      "ABC",
+      "B+C"
+    ],
+    "How many 2-input NAND gates implement OR using NAND gates only?": [
+      "1",
+      "2",
+      "4"
+    ],
+    "A 4-bit ideal ADC has how many digital output levels?": [
+      "4",
+      "8",
+      "15"
+    ],
+    "The Laurent expansion near z=0 is 7/z⁴−6/z+8. What is the residue?": [
+      "7",
+      "8",
+      "4"
+    ],
+    "At z=0, how is sin(z)/z classified as written?": [
+      "Simple pole",
+      "Essential singularity",
+      "Fourth-order pole"
+    ],
+    "What are the pole orders of 1/(z²+9) at z=±3i?": [
+      "Both second order",
+      "One simple, one second order",
+      "No poles"
+    ],
+    "A clockwise contour encloses only a pole whose residue is 2. What is the integral?": [
+      "4πi",
+      "−2πi",
+      "0"
+    ],
+    "If f=u+iv is analytic, what is ∂u/∂y equal to?": [
+      "∂v/∂x",
+      "∂v/∂y",
+      "−∂v/∂y"
+    ],
+    "For a nonradial orbit under a central force, in what direction does angular momentum point?": [
+      "Within the orbital plane",
+      "Always toward the force centre",
+      "Parallel to momentum"
+    ],
+    "What is the torque about the force centre for a central force?": [
+      "rF",
+      "r/F",
+      "Depends on orbital speed"
+    ],
+    "For an attractive inverse-square orbit, where does the nonzero Runge–Lenz vector point?": [
+      "Perpendicular to the plane",
+      "Toward aphelion",
+      "Always toward the force centre"
+    ],
+    "What is A · L for the Runge–Lenz vector A and angular momentum L?": [
+      "|A||L|",
+      "−|A||L|",
+      "Depends on orbital phase"
     ]
   }
 }
