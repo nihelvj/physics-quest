@@ -328,5 +328,11 @@
     "What is A · L for the Runge–Lenz vector A and angular momentum L?",
     "0",
     "A lies in the orbital plane, while L is perpendicular to it."
+  ],
+  [
+    "Experimental Physics",
+    "Six data points are fitted by y=ax+b, with minimized χ²=8. What is reduced χ²?",
+    "2",
+    "Divide by the degrees of freedom: 8/(6−2)=2."
   ]
 ]
